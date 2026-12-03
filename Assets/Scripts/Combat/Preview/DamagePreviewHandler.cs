@@ -1,6 +1,8 @@
+using DG.Tweening;
 using RPG.Combat.Actions;
 using RPG.Combat.Actions.Effects;
 using RPG.Combat.Grid;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +12,7 @@ namespace RPG.Combat.Preview
     {
         private ActionPreviewTile _parentTile;
         private ActionPreviewTile _actionTile;
+        private Coroutine _pulse;
         [SerializeField] private SpriteRenderer _effectSprite;
         [SerializeField] private SpriteRenderer _effectOutlineSprite;
         [Header("Heal Sprites")]
@@ -58,6 +61,17 @@ namespace RPG.Combat.Preview
             {
                 ShowSingle(_damageSprite, _damageOutlineSprite, hitsDamage);
             }
+        }
+        protected void OnEnable()
+        {
+            if (IsHittingTarget())
+            {
+                _pulse = StartCoroutine(Animation());
+            }
+        }
+        protected void OnDisable()
+        {
+            _pulse = null;
         }
 
         private void ShowSingle(Sprite fill, Sprite outline, bool isHitting)
@@ -152,6 +166,21 @@ namespace RPG.Combat.Preview
                 if (command is HealingEffect) return true;
             }
             return false;
+        }
+
+        private IEnumerator Animation()
+        {
+            float duration = 0.5f;
+            WaitForSeconds wait = new(duration);
+            Vector3 scale = transform.localScale;
+            do
+            {
+                transform.DOScale(scale * 1.2f, duration);
+                yield return wait;
+                transform.DOScale(scale, duration);
+                yield return wait;
+            } while (_pulse != null);
+            transform.localScale = scale;
         }
     }
 }
