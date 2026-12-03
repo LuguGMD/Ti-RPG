@@ -62,6 +62,13 @@ namespace RPG.Combat.Preview
                 ShowSingle(_damageSprite, _damageOutlineSprite, hitsDamage);
             }
         }
+
+        private bool IsHittingTarget()
+        {
+            CheckHits(out bool hasHeal, out bool hasDamage, out bool hitsHeal, out bool hitsDamage);
+            return hitsHeal || hitsDamage;
+        }
+
         protected void OnEnable()
         {
             if (IsHittingTarget())
