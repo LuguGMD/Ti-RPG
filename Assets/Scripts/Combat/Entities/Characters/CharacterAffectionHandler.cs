@@ -6,7 +6,7 @@ namespace RPG
 {
     public class CharacterAffectionHandler : MonoBehaviour
     {
-        public CharacterScriptable _characterInfo;
+        [HideInInspector] public CharacterScriptable _characterInfo;
 
         #region Properties
 
