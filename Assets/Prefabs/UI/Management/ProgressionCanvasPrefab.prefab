@@ -119,8 +119,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4324129228255527940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.30727938, y: 0}
-  m_AnchorMax: {x: 0.69272053, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -304,9 +304,9 @@ RectTransform:
   m_Father: {fileID: 8237725547007775030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -24.6794}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3390506850936581208
 CanvasRenderer:
@@ -475,7 +475,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4507279427250603122
 RectTransform:
   m_ObjectHideFlags: 0
@@ -657,8 +657,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4846991505734343224}
   m_HandleRect: {fileID: 6686239866971314690}
   m_Direction: 0
-  m_Value: 0.49999994
-  m_Size: 0.38544118
+  m_Value: 0.4999999
+  m_Size: 0.3854412
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -695,8 +695,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1174787678299697954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.42694587}
-  m_AnchorMax: {x: 1, y: 0.62254477}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -773,9 +773,9 @@ RectTransform:
   m_Father: {fileID: 8237725547007775030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 25.3324, y: -24.6794}
+  m_SizeDelta: {x: 25.3324, y: 0}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &44901847475072651
 CanvasRenderer:
@@ -858,8 +858,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8861667895597303459}
   m_HandleRect: {fileID: 6668113097433930520}
   m_Direction: 2
-  m_Value: 0.53076243
-  m_Size: 0.19559893
+  m_Value: 0.53060794
+  m_Size: 0.19536485
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1752,6 +1752,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -1385546781333638210, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 6412592966365882958}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperHealButtonPrefab
@@ -1852,6 +1856,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b7a5c2962ff44ba1b405f40ea3861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNode
+--- !u!114 &6412592966365882958 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 174888217152139194}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &7958172640854366483 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -1869,6 +1884,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -7314366100604641250, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 6778534149763238976}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperSpotlightButtonPrefab (2)
@@ -1969,6 +1988,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b7a5c2962ff44ba1b405f40ea3861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNode
+--- !u!114 &6778534149763238976 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 324672997259938228}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &7538234593855242013 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -1986,6 +2016,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 5149363649546866068, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 6801460239472538538}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperPushButtonPrefab (1)
@@ -2086,6 +2120,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b7a5c2962ff44ba1b405f40ea3861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNode
+--- !u!114 &6801460239472538538 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 356044639743850078}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &7560598764671942903 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -2420,6 +2465,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 3431206707387949382, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 5639660535345777766}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTileDamageReductionButtonPrefab
@@ -2520,6 +2569,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b7a5c2962ff44ba1b405f40ea3861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNode
+--- !u!114 &5639660535345777766 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 1501759004420475282}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &8704079197387128635 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -2537,6 +2597,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -193822125736153270, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 4880297704538424595}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperPushButtonPrefab
@@ -2637,6 +2701,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb0b7a5c2962ff44ba1b405f40ea3861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeNode
+--- !u!114 &4880297704538424595 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 1812985119091441895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &8445740713061758542 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -2654,6 +2729,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 7589046845426820989, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 8887468804441830990}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTileHealButtonPrefab (1)
@@ -2759,6 +2838,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 2433607848471032762}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8887468804441830990 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 2433607848471032762}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &2467453978455719297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2925,6 +3015,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -171088166175364157, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 8424540046983740304}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTileDamageReductionButtonPrefab (1)
@@ -3030,6 +3124,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 3349185202117000804}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8424540046983740304 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 3349185202117000804}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &3364059252503576376
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3042,6 +3147,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 3027060372596306653, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 8375783446688987852}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSpotlightButtonPrefab
@@ -3147,6 +3256,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 3364059252503576376}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8375783446688987852 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 3364059252503576376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &4130146427522154020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3159,6 +3279,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -6783310956863342662, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 7188434334270323664}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperHealButtonPrefab (2)
@@ -3264,6 +3388,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 4130146427522154020}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7188434334270323664 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 4130146427522154020}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &4321844368998834145
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3276,6 +3411,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 3873383358652710068, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 7019157118370159125}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperSpotlightButtonPrefab (1)
@@ -3381,6 +3520,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 4321844368998834145}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7019157118370159125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 4321844368998834145}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &4530025791473084195
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3393,6 +3543,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -6092170377727842552, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 7227902259080028887}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTileHealButtonPrefab (2)
@@ -3498,6 +3652,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 4530025791473084195}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7227902259080028887 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 4530025791473084195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &4549698702436716937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3510,6 +3675,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 8317495977682055024, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 7327513165193991293}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperHealButtonPrefab (1)
@@ -3615,6 +3784,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 4549698702436716937}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7327513165193991293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 4549698702436716937}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!1001 &6409603725475266018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3627,6 +3807,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -1264890904301758567, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 171194076481206294}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTilePushButtonPrefab (2)
@@ -3716,6 +3900,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+--- !u!114 &171194076481206294 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 6409603725475266018}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!224 &3814325213666167627 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -3744,6 +3939,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 2776736101718654359, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 4520896728225719250}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperSpotlightButtonPrefab
@@ -3838,6 +4037,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 7218772282078373414}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4520896728225719250 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 7218772282078373414}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!114 &6244941340279290639 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -3861,6 +4071,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: 2576488839251444932, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 3950627766991543497}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeTilePushButtonPrefab (1)
@@ -3955,6 +4169,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 7800300242388801853}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3950627766991543497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 7800300242388801853}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!114 &6828721014528164884 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
@@ -3978,6 +4203,10 @@ PrefabInstance:
       propertyPath: _data
       value: 
       objectReference: {fileID: -4354979599357068270, guid: b5801e83a133f1a4fafeb666438d5200, type: 3}
+    - target: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+      propertyPath: _lockAnimator
+      value: 
+      objectReference: {fileID: 2853964941361375880}
     - target: {fileID: 3648311005038698630, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
       propertyPath: m_Name
       value: UpgradeSuperPushButtonPrefab (2)
@@ -4072,6 +4301,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7790180836868519593, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
   m_PrefabInstance: {fileID: 9009478841666269052}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2853964941361375880 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6526640257074005492, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}
+  m_PrefabInstance: {fileID: 9009478841666269052}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
 --- !u!114 &5732061354825773653 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3640111549416742185, guid: e2f480873f1fd6448bdbf7a9772344a6, type: 3}

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 509345833301735770}
   - component: {fileID: 6318061109338989476}
   - component: {fileID: 3511717707696735042}
+  - component: {fileID: 6526640257074005492}
   m_Layer: 5
   m_Name: LockIcon
   m_TagString: Untagged
@@ -75,6 +76,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6526640257074005492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16966349221645439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb2472a0729e7944f97fa5526ad55b1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.UpgradeLockAnimator
+  _shakeDuration: 0.4
+  _shakeStrength: 20
+  _vibrato: 25
+  _disappearDuration: 0.5
 --- !u!1 &776027035982081094
 GameObject:
   m_ObjectHideFlags: 0
@@ -458,6 +475,7 @@ MonoBehaviour:
   _lockImage: {fileID: 3511717707696735042}
   _closedLockIcon: {fileID: 2080627691, guid: 625fea7597283be43ba7e4deed89b96c, type: 3}
   _openLockIcon: {fileID: -1372918424, guid: 625fea7597283be43ba7e4deed89b96c, type: 3}
+  _lockAnimator: {fileID: 0}
 --- !u!114 &8451672018668142426
 MonoBehaviour:
   m_ObjectHideFlags: 0
