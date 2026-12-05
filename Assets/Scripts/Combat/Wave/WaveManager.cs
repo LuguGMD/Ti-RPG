@@ -84,5 +84,10 @@ namespace RPG.Combat.Wave
                 }
             }
         }
+
+        public int GetSpawnedWavesCount()
+        {
+            return _spawnedWaves.Count;
+        }
     }
 }
