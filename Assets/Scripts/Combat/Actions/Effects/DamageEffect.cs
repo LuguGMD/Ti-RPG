@@ -28,6 +28,11 @@ namespace RPG.Combat.Actions.Effects
 
             float damage = _damage;
 
+            if(target is CharacterController character)
+            {
+                damage *= character.AffectionHandler.GetDamageBonus();
+            }
+
             target.TakeDamage(damage);
 
             return true;

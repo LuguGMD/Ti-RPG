@@ -14,10 +14,12 @@ namespace RPG.Combat
         private CharacterScriptable _characterInfo;
         private float _currentMotivation;
         [SerializeField] private CharacterDirectionalPunch _characterDirectionalPunch;
+        private CharacterAffectionHandler _affectionHandler;
 
         #region Properties
 
         public CharacterScriptable CharacterInfo { get { return _characterInfo; } }
+        public CharacterAffectionHandler AffectionHandler { get { return _affectionHandler; } }
         public float CurrentMotivation
         {
             get { return _currentMotivation; }
@@ -53,9 +55,10 @@ namespace RPG.Combat
 
         private void Initialize()
         {
+            _affectionHandler = GetComponent<CharacterAffectionHandler>();
             _characterInfo = (CharacterScriptable)_info;
             float motivation = _characterInfo.Motivation;
-            _currentMotivation = motivation;
+            _currentMotivation = motivation + _affectionHandler.GetMotivationBonus();
         }
 
         #region Health

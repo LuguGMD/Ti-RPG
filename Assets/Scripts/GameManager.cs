@@ -4,6 +4,7 @@ using RPG.Level;
 using RPG.Management.Progression;
 using RPG.Save;
 using RPG.Tutorial;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -19,10 +20,11 @@ namespace RPG
         [SerializeField] private LevelScriptable _bossFightLevel;
         [SerializeField] private CharacterScriptable[] _currentParty = new CharacterScriptable[CombatConstants.MAX_CHARACTERS_COUNT];
         [SerializeField] private CharacterScriptable[] _availableCharacters;
+        private int[] _charactersAffectionLevel = new int[5];
         private List<string> _completedChallenges = new List<string>();
         private List<string> _completedLevels = new List<string>();
 
-        private UpgradeConstants.UpgradeKey _currentSuperEqquiped; 
+        private UpgradeConstants.UpgradeKey _currentSuperEqquiped;
         private UpgradeConstants.UpgradeKey _currentTileEqquiped;
 
         private int _coins = 0;
@@ -32,10 +34,11 @@ namespace RPG
         public static LevelScriptable SelectedLevel { get { return Instance._selectedLevel; } }
         public static LevelScriptable BossFightLevel { get { return Instance._bossFightLevel; } }
         public static CharacterScriptable[] CurrentParty { get { return Instance._currentParty; } }
-        public static CharacterScriptable[] AvailableCharacters {  get { return Instance._availableCharacters; } }
+        public static CharacterScriptable[] AvailableCharacters { get { return Instance._availableCharacters; } }
+        public static int[] CharactersAffectionLevel { get { return Instance._charactersAffectionLevel; } }
         public static int Coins { get { return Instance._coins; } }
-        public static List<string> CompletedChallenges { get  { return Instance._completedChallenges; } }
-        public static List<string> CompletedLevels { get  { return Instance._completedLevels; } }
+        public static List<string> CompletedChallenges { get { return Instance._completedChallenges; } }
+        public static List<string> CompletedLevels { get { return Instance._completedLevels; } }
         public static UpgradeConstants.UpgradeKey CurrentSuperEqquiped { get { return Instance._currentSuperEqquiped; } }
         public static UpgradeConstants.UpgradeKey CurrentTileEqquiped { get { return Instance._currentTileEqquiped; } }
 
@@ -59,7 +62,7 @@ namespace RPG
 
         private void OnDestroy()
         {
-            if(Instance == this)
+            if (Instance == this)
                 SaveManager.Instance.SaveAll();
         }
 
@@ -115,6 +118,34 @@ namespace RPG
             _completedLevels.Add(levelKey);
         }
 
+        public void SetCharacterAffectionLevel(int characterIndex, int affectionLevel)
+        {
+            _charactersAffectionLevel[characterIndex] = affectionLevel;
+        }
+
+        public void SetCharacterAffectionLevel(CharacterScriptable character, int affectionLevel)
+        {
+            int characterIndex = Array.IndexOf(_availableCharacters, character);
+            if (characterIndex != -1)
+            {
+                SetCharacterAffectionLevel(characterIndex, affectionLevel);
+            }
+        }
+
+        public void IncreaseCharacterAffectionLevel(int characterIndex)
+        {
+            SetCharacterAffectionLevel(characterIndex, _charactersAffectionLevel[characterIndex] + 1);
+            ActionsManager.Instance.OnCharacterAffectionIncreased?.Invoke();
+        }
+
+        public void IncreaseCharacterAffectionLevel(CharacterScriptable character)
+        {
+            int characterIndex = Array.IndexOf(_availableCharacters, character);
+            if (characterIndex != -1)
+            {
+                IncreaseCharacterAffectionLevel(characterIndex);
+            }
+        }
 
         #endregion
 
