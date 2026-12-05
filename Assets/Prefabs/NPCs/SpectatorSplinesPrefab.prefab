@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3802324479124602338}
   - component: {fileID: 1161936071491764795}
+  - component: {fileID: 6260796449036577876}
   m_Layer: 0
   m_Name: SpectatorSplinesPrefab
   m_TagString: Untagged
@@ -81,6 +82,34 @@ MonoBehaviour:
       Data3: -1856104017
       Data4: -1980955903
     Path: event:/Scene/Audience/AudienceSectionBoo
+--- !u!114 &6260796449036577876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043985202058996132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 454064f2d6cbcf441a7569e50669d9f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.WaveProgressIndicator
+  _audienceLines:
+  - {fileID: 3742864233872939757}
+  - {fileID: 9118215281728905991}
+  - {fileID: 8219892994750579743}
+  - {fileID: 2348261183406518382}
+  - {fileID: 5649155367154812778}
+  - {fileID: 6170946296088109690}
+  - {fileID: 378626341886256534}
+  - {fileID: 3749555038710933629}
+  - {fileID: 7111579545626962393}
+  _winningMaterial: {fileID: 2100000, guid: 5eac47a1434864540a01f20c7ccbae33, type: 2}
+  _drawMaterial: {fileID: 2100000, guid: 473b9246b4d25f245be0efdb67a814f2, type: 2}
+  _losingMaterial: {fileID: 2100000, guid: 24e18c20e075d5943bc0d5c39ecca47b, type: 2}
+  _transitionDuration: 1.2
+  _recolorDuration: 0.5
+  _delayBetweenLines: 0.1
 --- !u!1001 &213423711815114582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -286,6 +315,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+--- !u!114 &2348261183406518382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 213423711815114582}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!4 &4349414663813717927 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
@@ -513,6 +553,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
   m_PrefabInstance: {fileID: 1266034408954590677}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3742864233872939757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 1266034408954590677}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1001 &1614981198399801157
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -723,6 +774,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
   m_PrefabInstance: {fileID: 1614981198399801157}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3749555038710933629 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 1614981198399801157}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1001 &2819726157255428782
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -940,6 +1002,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+--- !u!114 &378626341886256534 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 2819726157255428782}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!4 &1840754176062720607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
@@ -1190,6 +1263,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+--- !u!114 &7111579545626962393 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 4670777406790649569}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!4 &9114139295348819472 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
@@ -1405,6 +1489,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
   m_PrefabInstance: {fileID: 5796807297761979175}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8219892994750579743 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 5796807297761979175}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1001 &6695411031425371199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1627,6 +1722,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
   m_PrefabInstance: {fileID: 6695411031425371199}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9118215281728905991 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 6695411031425371199}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1001 &7783728989950650450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1832,6 +1938,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+--- !u!114 &5649155367154812778 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 7783728989950650450}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!4 &5958084655385438371 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
@@ -2063,3 +2180,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4515423962248724721, guid: e720afac1d74e974e8155de52ac31878, type: 3}
   m_PrefabInstance: {fileID: 8629761449804303682}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6170946296088109690 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2477130045855510328, guid: e720afac1d74e974e8155de52ac31878, type: 3}
+  m_PrefabInstance: {fileID: 8629761449804303682}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
