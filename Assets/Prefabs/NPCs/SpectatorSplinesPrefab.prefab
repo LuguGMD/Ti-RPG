@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3802324479124602338}
   - component: {fileID: 1161936071491764795}
+  - component: {fileID: -2152700912389557142}
   m_Layer: 0
   m_Name: SpectatorSplinesPrefab
   m_TagString: Untagged
@@ -77,6 +78,25 @@ MonoBehaviour:
       Data3: -1856104017
       Data4: -1980955903
     Path: event:/Scene/Audience/AudienceSectionBoo
+--- !u!114 &-2152700912389557142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043985202058996132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 454064f2d6cbcf441a7569e50669d9f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.WaveProgressIndicator
+  _audienceLines: []
+  _winningMaterial: {fileID: 0}
+  _drawMaterial: {fileID: 0}
+  _losingMaterial: {fileID: 0}
+  _transitionDuration: 1.2
+  _recolorDuration: 0.5
+  _delayBetweenLines: 0.1
 --- !u!1001 &1266034408954590677
 PrefabInstance:
   m_ObjectHideFlags: 0
