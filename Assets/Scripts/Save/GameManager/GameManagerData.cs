@@ -9,5 +9,6 @@ namespace RPG.Save
         public int Coins;
         public string[] CompletedChallenges;
         public string[] CompletedLevels;
+        public int[] CharactersAffectionLevel;
     }
 }
