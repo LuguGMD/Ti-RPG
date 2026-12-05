@@ -16,7 +16,7 @@ namespace RPG
 
         public float GetMotivationBonus()
         {
-            return AffectionLevel * 0.1f;
+            return AffectionLevel * 5f;
         }
 
         public float GetDamageBonus()
