@@ -12,7 +12,8 @@ namespace RPG.Combat.Preview
     {
         private ActionPreviewTile _parentTile;
         private ActionPreviewTile _actionTile;
-        private Coroutine _pulse;
+        private Coroutine _pulseAnimation;
+        private Coroutine _swayAnimation;
         [SerializeField] private SpriteRenderer _effectSprite;
         [SerializeField] private SpriteRenderer _effectOutlineSprite;
         [Header("Heal Sprites")]
@@ -63,22 +64,18 @@ namespace RPG.Combat.Preview
             }
         }
 
-        private bool IsHittingTarget()
-        {
-            CheckHits(out bool hasHeal, out bool hasDamage, out bool hitsHeal, out bool hitsDamage);
-            return hitsHeal || hitsDamage;
-        }
-
         protected void OnEnable()
         {
-            if (IsHittingTarget())
-            {
-                _pulse = StartCoroutine(Animation());
-            }
+            CheckHits(out bool hasHeal, out bool hasDamage, out bool hitsHeal, out bool hitsDamage);
+            if (hasHeal && hitsHeal)
+            { _swayAnimation = StartCoroutine(Sway(_healEffectSprite.transform)); }
+            if (hasDamage && hitsDamage)
+            { _pulseAnimation = StartCoroutine(Pulse(_effectSprite.transform)); }
         }
         protected void OnDisable()
         {
-            _pulse = null;
+            _pulseAnimation = null;
+            _swayAnimation = null;
         }
 
         private void ShowSingle(Sprite fill, Sprite outline, bool isHitting)
@@ -175,7 +172,7 @@ namespace RPG.Combat.Preview
             return false;
         }
 
-        private IEnumerator Animation()
+        private IEnumerator Pulse(Transform transform)
         {
             float duration = 0.5f;
             WaitForSeconds wait = new(duration);
@@ -186,8 +183,24 @@ namespace RPG.Combat.Preview
                 yield return wait;
                 transform.DOScale(scale, duration);
                 yield return wait;
-            } while (_pulse != null);
+            } while (_pulseAnimation != null);
             transform.localScale = scale;
+        }
+
+        private IEnumerator Sway(Transform transform)
+        {
+            float duration = 1f;
+            WaitForSeconds wait = new(duration);
+            Quaternion rotation = transform.localRotation;
+            Quaternion offset = Quaternion.AngleAxis(15, Vector3.up);
+            do
+            {
+                transform.DOLocalRotateQuaternion(offset * rotation, duration);
+                yield return wait;
+                transform.DOLocalRotateQuaternion(Quaternion.Inverse(offset) * rotation, duration);
+                yield return wait;
+            } while (_swayAnimation != null);
+            transform.localRotation = rotation;
         }
     }
 }
