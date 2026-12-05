@@ -56,6 +56,7 @@ namespace RPG.Combat
         private void Initialize()
         {
             _affectionHandler = GetComponent<CharacterAffectionHandler>();
+            _affectionHandler._characterInfo = (CharacterScriptable)_info;
             _characterInfo = (CharacterScriptable)_info;
             float motivation = _characterInfo.Motivation;
             _currentMotivation = motivation + _affectionHandler.GetMotivationBonus();

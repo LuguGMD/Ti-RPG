@@ -6,7 +6,7 @@ namespace RPG
 {
     public class CharacterAffectionHandler : MonoBehaviour
     {
-        [SerializeField] private CharacterScriptable _characterInfo;
+        public CharacterScriptable _characterInfo;
 
         #region Properties
 
