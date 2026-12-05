@@ -12,6 +12,10 @@ namespace RPG.Combat.Actions
         [SerializeField] private float _damage = 2;
         [SerializeField] private int _pushAmount = 1;
 
+        [SerializeField] private float _windUpTime = 0f;
+        [SerializeField] private float _moveTime = 0.3f;
+        [SerializeField] private float _hitDelay = 0f;
+
         public override void Init(StageEntityController user)
         {
             _user = user;
@@ -32,6 +36,17 @@ namespace RPG.Combat.Actions
             do
             {
                 _user.TileObject.SetDirection(root.Direction);
+
+                if (_windUpTime > 0f)
+                    yield return new WaitForSeconds(_windUpTime / CombatManager.CombatSpeed);
+
+                bool moveDone = false;
+                _user.StartCoroutine(MoveRoutine(root.Direction, () => moveDone = true));
+
+                float hitDelay = Mathf.Clamp(_hitDelay, 0f, _moveTime * 0.95f);
+                if (hitDelay > 0f)
+                    yield return new WaitForSeconds(hitDelay / CombatManager.CombatSpeed);
+
                 foreach(Effect effect in _effects)
                 {
                     if (effect.Execute(_user))
@@ -39,7 +54,8 @@ namespace RPG.Combat.Actions
                         didHit = true;
                     }
                 }
-                yield return _user.Movement.Move(new Movement(root.Direction, true), 1);
+
+                yield return new WaitUntil(() => moveDone);
                 root = root.Child;
             } while (root != null);
 
@@ -47,6 +63,12 @@ namespace RPG.Combat.Actions
             {
                 CombatManager.Instance.HealCharge(_user, (_user.Info as CharacterScriptable).HealAmount);
             }
+        }
+
+        private IEnumerator MoveRoutine(Grid.DirectionEnum direction, System.Action onDone)
+        {
+            yield return _user.Movement.Move(new Movement(direction, true), 1, _moveTime);
+            onDone();
         }
 
         public override List<PreviewTileInfo> Preview()

@@ -6194,6 +6194,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5451397538392090851, guid: 2d6b998c7bc70d1498cc954fab24ab34, type: 3}
   m_PrefabInstance: {fileID: 1283844590}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1330209032
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7346859258324509926, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_Name
+      value: BossActionCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.66453
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.58867
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.98544
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9734153
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.22904736
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 26.482
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407595885287578110, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3272ea9ca52702a46b0a3f62fba11de7, type: 3}
 --- !u!1001 &1331446718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7372,6 +7429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Cameras.CombatCameraDirector
   _playerCamera: {fileID: 607876370}
   _enemyCamera: {fileID: 734972473}
+  _bossCamera: {fileID: 0}
   _playerAxisController: {fileID: 607876366}
   _playerFocus: {fileID: 1708873431}
   _enemyFocus: {fileID: 2080133469}
@@ -7379,6 +7437,7 @@ MonoBehaviour:
   _baseBlendTime: 0.5
   _enemyFocusSettleTime: 0.4
   _returnSettleTime: 0.15
+  _bossIntroTime: 1.5
 --- !u!1001 &1568753879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13070,6 +13129,7 @@ SceneRoots:
   - {fileID: 442902237}
   - {fileID: 278378029}
   - {fileID: 437889648}
+  - {fileID: 1330209032}
   - {fileID: 525631566}
   - {fileID: 1976997956}
   - {fileID: 250446857}

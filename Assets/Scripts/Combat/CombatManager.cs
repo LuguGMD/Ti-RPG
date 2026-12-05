@@ -363,7 +363,16 @@ namespace RPG.Combat
         private IEnumerator BossFightStartCutscene()
         {
             Instantiate(_bossPrefab);
-            yield return new WaitForSeconds(1f);
+            yield return null;
+
+            if (CombatCameraDirector.HasBossCamera)
+            {
+                yield return CombatCameraDirector.PlayBossIntro();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+            }
         }
         #endregion
 
