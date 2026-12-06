@@ -1,4 +1,6 @@
+using RPG.Combat;
 using UnityEngine;
+using DG.Tweening;
 
 namespace RPG
 {
@@ -8,6 +10,9 @@ namespace RPG
 
         TrailRenderer trail;
         ParticleSystem[] trailParticles;
+        BuzinaAttackVFXController buzinaVFX;
+        ParticleSystem buzinaVFXPS;
+        Material windConeMaterial;
 
         private void Start()
         {
@@ -64,6 +69,23 @@ namespace RPG
                 {
                     particle.Stop();
                 }
+            }
+        }
+
+        public void PlayBuzinaVFX(GameObject vfx)
+        {
+            Transform buzina = CombatManager.SelectedCharacter.transform;
+            GameObject buzinaVFXGO = Instantiate(vfx, buzina);
+
+            buzinaVFX = buzinaVFXGO.GetComponent<BuzinaAttackVFXController>();
+            buzinaVFX.Play();
+        }
+
+        public void StopBuzinaVFX()
+        {
+            if (buzinaVFX != null)
+            {
+                buzinaVFX.Stop();
             }
         }
     }

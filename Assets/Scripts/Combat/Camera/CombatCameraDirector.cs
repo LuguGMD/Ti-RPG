@@ -16,6 +16,7 @@ namespace RPG.Combat.Cameras
         [Header("Cameras")]
         [SerializeField] private CinemachineCamera _playerCamera;
         [SerializeField] private CinemachineCamera _enemyCamera;
+        [SerializeField] private CinemachineCamera _bossCamera;
         [SerializeField] private CinemachineInputAxisController _playerAxisController;
 
         [Header("Focus")]
@@ -28,6 +29,7 @@ namespace RPG.Combat.Cameras
         [SerializeField] private float _baseBlendTime = 0.5f;
         [SerializeField] private float _enemyFocusSettleTime = 0.4f;
         [SerializeField] private float _returnSettleTime = 0.15f;
+        [SerializeField] private float _bossIntroTime = 1.5f;
 
         private CinemachineBrain _brain;
         private CinemachineBlendDefinition.Styles _returnBlendStyle;
@@ -36,6 +38,12 @@ namespace RPG.Combat.Cameras
         {
             get { return CombatManager.Instance != null ? CombatManager.CombatSpeed : 1f; }
         }
+
+        public static bool HasBossCamera
+        {
+            get { return Instance != null && Instance._bossCamera != null; }
+        }
+
         protected override void Awake()
         {
             base.Awake();
@@ -56,6 +64,7 @@ namespace RPG.Combat.Cameras
 
             _playerCamera.Priority = PlayerPriority;
             _enemyCamera.Priority = StandbyPriority;
+            if (_bossCamera != null) _bossCamera.Priority = StandbyPriority;
             _isEnemyViewLive = false;
 
             _playerFocus.SetTarget(null, true);
@@ -88,14 +97,33 @@ namespace RPG.Combat.Cameras
         {
             if (Instance == null || entity == null) yield break;
 
+            if (entity is BossController && entity.SelectedActionIndex == -1) yield break;
+
             Instance.ApplyBlendStyle(CinemachineBlendDefinition.Styles.Cut);
 
-            Instance._enemyFocus.SetEntityTarget(entity, true);
-            Instance._enemyCamera.PreviousStateIsValid = false;
-            Instance._enemyCamera.Priority = EnemyLivePriority;
+            if (entity is BossController && Instance._bossCamera != null)
+            {
+                Instance.SetLiveCamera(Instance._bossCamera);
+            }
+            else
+            {
+                Instance._enemyFocus.SetEntityTarget(entity, true);
+                Instance.SetLiveCamera(Instance._enemyCamera);
+            }
+
             Instance._isEnemyViewLive = true;
 
             yield return new WaitForSeconds(Instance._enemyFocusSettleTime / CombatSpeed);
+        }
+        public static IEnumerator PlayBossIntro()
+        {
+            if (!HasBossCamera) yield break;
+
+            Instance.ApplyBlendStyle(CinemachineBlendDefinition.Styles.Cut);
+            Instance.SetLiveCamera(Instance._bossCamera);
+            Instance._isEnemyViewLive = true;
+
+            yield return new WaitForSeconds(Instance._bossIntroTime / CombatSpeed);
         }
         public static IEnumerator ReturnToPlayerView()
         {
@@ -103,7 +131,7 @@ namespace RPG.Combat.Cameras
 
             Instance.ApplyBlendStyle(Instance._returnBlendStyle);
 
-            Instance._enemyCamera.Priority = StandbyPriority;
+            Instance.SetStandbyCameras();
             Instance._enemyFocus.SetTarget(null);
             Instance._isEnemyViewLive = false;
 
@@ -114,6 +142,18 @@ namespace RPG.Combat.Cameras
 
         #endregion
 
+        private void SetLiveCamera(CinemachineCamera liveCamera)
+        {
+            SetStandbyCameras();
+
+            liveCamera.PreviousStateIsValid = false;
+            liveCamera.Priority = EnemyLivePriority;
+        }
+        private void SetStandbyCameras()
+        {
+            _enemyCamera.Priority = StandbyPriority;
+            if (_bossCamera != null) _bossCamera.Priority = StandbyPriority;
+        }
         private IEnumerator WaitForBlend()
         {
             if (_brain == null) yield break;
@@ -145,7 +185,7 @@ namespace RPG.Combat.Cameras
             Focus(shouldFocus ? apresentador.transform : null);
         }
 
-        private void Focus(Transform target)
+        public void Focus(Transform target)
         {
             if (_isEnemyViewLive) return;
 
@@ -158,7 +198,7 @@ namespace RPG.Combat.Cameras
         }
         private void HandleCombatEnded()
         {
-            _enemyCamera.Priority = StandbyPriority;
+            SetStandbyCameras();
             _enemyFocus.SetTarget(null);
             _playerFocus.SetTarget(null);
             _isEnemyViewLive = false;

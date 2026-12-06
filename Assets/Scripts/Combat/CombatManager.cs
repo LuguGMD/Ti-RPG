@@ -165,7 +165,7 @@ namespace RPG.Combat
             }
         }
 
-        private void PlaceCharacter(Vector2Int position)
+        public void PlaceCharacter(Vector2Int position)
         {
             if (MapManager.Map.GetTile(position).IsOccupied)
             {
@@ -363,7 +363,16 @@ namespace RPG.Combat
         private IEnumerator BossFightStartCutscene()
         {
             Instantiate(_bossPrefab);
-            yield return new WaitForSeconds(1f);
+            yield return null;
+
+            if (CombatCameraDirector.HasBossCamera)
+            {
+                yield return CombatCameraDirector.PlayBossIntro();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+            }
         }
         #endregion
 
@@ -461,7 +470,7 @@ namespace RPG.Combat
                 _remainingCharacters.Add(character);
             }
 
-            if (_remainingCharacters.Count >= CombatConstants.MAX_CHARACTERS_COUNT)
+            if (_remainingCharacters.Count >= GameManager.CurrentParty.Length)
             {
                 ActionsManager.Instance.OnCombatStart?.Invoke();
             }

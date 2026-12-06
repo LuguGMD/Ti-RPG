@@ -5,13 +5,14 @@ using RPG.Management.Interaction;
 using Unity.Cinemachine;
 using UnityEngine;
 using RPG.Save;
+using RPG.Management;
+using CharacterScriptable = RPG.Combat.CharacterScriptable;
 
 namespace RPG.Dialogue
 {
     public class DialogueEntry : MonoBehaviour, IInteractable
     {
-        [SerializeField] private DialogueGraphRuntime _graph;
-        [SerializeField] private DialogueGraphRuntime _graphDemotivated;
+        [SerializeField] private DialogueGraphRuntime[] _dialogues;
         [SerializeField] private CinemachineCamera _camera;
         [SerializeField] private CharacterScriptable _characterInfo;
 
@@ -37,9 +38,16 @@ namespace RPG.Dialogue
 
         private void PickDialogue()
         {
-            //TO DO adicioanr verificacao de vitoria ou derrota de uma fase
-            _graphPicked = _graph; 
-            //_graphPicked = _graphDemotivated; 
+            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+            {
+                int affectionLevel = GameManager.Instance.GetCharacterAffectionLevel(_characterInfo);
+                _graphPicked = _dialogues[(affectionLevel + 1) % _dialogues.Length];
+            }
+            else
+            {
+                _graphPicked = _dialogues[0];
+            }
+
         }
 
         public void StartDialogue()
@@ -59,6 +67,11 @@ namespace RPG.Dialogue
             {
                 CameraManager.Instance.DisableCamera(_camera);
                 _isTalking = false;
+
+                if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+                {
+                    GameManager.Instance.IncreaseCharacterAffectionLevel(_characterInfo);
+                }
             }
         }
     }

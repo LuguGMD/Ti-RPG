@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2b84d18fc2854488b969ea24137abb, type: 3}
+  m_Name: BossCameraTestLevel
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Level.LevelScriptable
+  _waves: []
+  _challenges:
+  - {fileID: 11400000, guid: 35e90ada26b97d642a33bb18aab52501, type: 2}
+  - {fileID: 11400000, guid: 78c8b978b0434a641bc105bbd4acfd0e, type: 2}
+  - {fileID: 11400000, guid: 8e81e1fcf9716fc4090ff97c27482eec, type: 2}
+  levelName: Teste Camera Boss
+  _coinsReward: 0
+  _levelKey: BossCameraTest

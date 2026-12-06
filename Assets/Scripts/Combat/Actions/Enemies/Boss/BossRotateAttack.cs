@@ -20,7 +20,7 @@ namespace RPG.Combat.Actions
 
         public override IEnumerator Execute(PreviewTileInfo selectedPreviewTile)
         {
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
             for(int i = 0; i < _rotateAmounts.Length; i++)
             {
                 int side = Random.Range(0, 2) == 0 ? -1 : 1;
