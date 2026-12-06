@@ -72,12 +72,12 @@ namespace RPG.Tutorial
             yield return TutorialDialogue(_motivationTutorialDialogue);
             yield return new WaitForSeconds(1f);
 
-            yield return TutorialDialogue(_apresentadorTutorialDialogue);
 
-            ActionsManager.Instance.OnApresentadorActionCompleted += OnMapRotated;
-            yield return new WaitUntil(() => _wasMapRotated);
+            ActionsManager.Instance.OnApresentadorUIClose += OnMapRotated;
             _apresentadorCollider.enabled = true;
-            ActionsManager.Instance.OnApresentadorActionCompleted -= OnMapRotated;
+            yield return TutorialDialogue(_apresentadorTutorialDialogue);
+            yield return new WaitUntil(() => _wasMapRotated);
+            ActionsManager.Instance.OnApresentadorUIClose -= OnMapRotated;
 
             ResetValues();
             yield return new WaitForSeconds(1f);
