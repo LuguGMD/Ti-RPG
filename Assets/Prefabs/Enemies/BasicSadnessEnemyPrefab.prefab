@@ -312,6 +312,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: f52be5e8fb495d64ca5be1b87e4769c3, type: 2}
+    - target: {fileID: 8349560705745716580, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+      propertyPath: _damagePreviewSlider
+      value: 
+      objectReference: {fileID: 1655358200002432677}
     - target: {fileID: 8536841296286794379, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2
@@ -373,6 +377,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1690420604240417433}
   m_SourcePrefab: {fileID: 100100000, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+--- !u!114 &1655358200002432677 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 652385433482094437, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+  m_PrefabInstance: {fileID: 2302674883705448896}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &3341767846840378657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3572734107941342433, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
@@ -390,6 +405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8da26bd876c59f042a8a888050c49b09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.CharacterVFXHandler
+  trailObject: {fileID: 0}
 --- !u!1 &5418944825150207405 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6108933886631140461, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
@@ -469,3 +485,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8da26bd876c59f042a8a888050c49b09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.CharacterVFXHandler
+  trailObject: {fileID: 0}

@@ -1,3 +1,4 @@
+
 using RPG.Combat.Actions;
 using RPG.Combat.Grid;
 using RPG.Combat.Preview;
@@ -22,6 +23,10 @@ namespace RPG.Combat
         protected List<ActionTargetInfo> _actionTargets;
 
         public List<ActionTargetInfo> ActionTargets { get { return _actionTargets; } }
+
+        // NOVO: permite consultar a vida do inimigo.
+        public float CurrentHealth => _health;
+        public float MaxHealth => _enemyInfo.Health;
 
         public override EntityScriptable GetEntityInfo()
         {
@@ -82,6 +87,7 @@ namespace RPG.Combat
                 Defeated();
             }
         }
+
         protected override void Defeated()
         {
             base.Defeated();
@@ -118,6 +124,7 @@ namespace RPG.Combat
             List<ActionTargetInfo> targets = new List<ActionTargetInfo>();
             return targets;
         }
+
         public void CalculateActionTargets()
         {
             _actionTargets = GetActionTargets();
@@ -139,7 +146,7 @@ namespace RPG.Combat
         {
             base.OnSelected();
 
-            if(_isHovered)
+            if (_isHovered)
             {
                 _isHovered = false;
                 ActionsManager.Instance.OnPreviewTileSelected?.Invoke(Position);
@@ -161,7 +168,7 @@ namespace RPG.Combat
 
         private void HidePreview()
         {
-            if(Position.y != 0)
+            if (Position.y != 0)
                 _preview.HidePreview();
         }
     }

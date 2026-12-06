@@ -54,5 +54,12 @@ namespace RPG.Combat.Actions.Effects
             _damageMultiplier = 1f;
             _damage = _originalDamage;
         }
+
+        public override float GetPreviewDamage(
+        StageEntityController user,
+        StageEntityController target)
+        {
+            return _damage;
+        }
     }
 }

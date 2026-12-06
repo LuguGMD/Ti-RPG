@@ -1,3 +1,4 @@
+
 using RPG.Combat.Actions;
 using RPG.Combat.Actions.Effects;
 using RPG.Combat.Grid;
@@ -134,7 +135,6 @@ namespace RPG.Combat.Preview
                 return;
             }
 
-
             if (position.y == Map.CENTER_POS.y)
             {
                 bool isDamageOnCircus = previewTileInfo.Effects.Any((effect) =>
@@ -161,6 +161,7 @@ namespace RPG.Combat.Preview
             {
                 PreviewTilesPool.Pool.Get(out ActionPreviewTile previewTile);
                 previewTile.SetInfo(previewTileInfo);
+                previewTile.SetUser(_stageEntityController);
                 previewTile.SetCanBeSelected(canBeSelected);
                 previewTile.SetPosition(position);
                 previewTile.SetMeshes(CombatManager.CharacterPreviewGroups.Movement);
@@ -188,6 +189,5 @@ namespace RPG.Combat.Preview
                 ShowPreview();
             }
         }
-
     }
 }

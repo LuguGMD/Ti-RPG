@@ -27,6 +27,8 @@ namespace RPG.Combat.Actions
 
         public bool LastTileNeedsToBeEmpty { get { return _lastTileNeedsToBeEmpty; } }
 
+        public StageEntityController User => _user;
+
         #endregion
 
         public abstract void Init(StageEntityController user);
