@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 812724027920180760}
   - component: {fileID: 7332974904186524409}
   - component: {fileID: 2423095309729565463}
+  - component: {fileID: 6841920537194826109}
   m_Layer: 0
   m_Name: CombatManagerPrefab
   m_TagString: Untagged
@@ -149,3 +150,38 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &6841920537194826109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5580500017862193543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e31c742b9a54f169d4032a7f61e8b33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Preview.MovementArrowPreviewController
+  _arrowPrefab: {fileID: 7194028516392048155, guid: 6eea2cc1546e9e94eb0f976258d60c10, type: 3}
+  _styleSettings:
+    GroundOffset: 0.25
+    BaseArcHeight: 0.95
+    ArcHeightPerMeter: 0.18
+    MaxArcHeight: 4.2
+    PushArcHeight: 0.8
+    MinArcLength: 1.45
+    BlockedImpactFraction: 0.65
+    PushStartOffset: 0.22
+    MinSamplesPerSegment: 20
+    MaxSamplesPerSegment: 56
+    SamplesPerMeter: 7
+    PrimaryWidth: 0.85
+    PrimaryBodyColor: {r: 0.96, g: 0.96, b: 0.96, a: 1}
+    PrimaryTailDarken: 0.25
+    SecondaryWidth: 0.7
+    PushHeadOutlineColor: {r: 1, g: 0.2, b: 0.3, a: 1}
+    PushTailOutlineColor: {r: 0.62, g: 0.08, b: 0.2, a: 1}
+    PushBodyColor: {r: 1, g: 0.84, b: 0.86, a: 1}
+    BlockedPushHeadOutlineColor: {r: 1, g: 0.52, b: 0.15, a: 1}
+    BlockedPushTailOutlineColor: {r: 0.65, g: 0.25, b: 0.12, a: 1}
+    BlockedPushBodyColor: {r: 1, g: 0.92, b: 0.82, a: 1}

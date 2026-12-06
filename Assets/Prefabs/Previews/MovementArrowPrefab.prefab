@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4348967767449558497}
   - component: {fileID: 2534439682900310460}
+  - component: {fileID: 7194028516392048155}
   m_Layer: 0
   m_Name: MovementArrowPrefab
   m_TagString: Untagged
@@ -142,3 +143,16 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &7194028516392048155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4315508141324670968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b2e91f04c834d529e6a183f5b207c44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Preview.MovementArrowRenderer
+  _lineRenderer: {fileID: 2534439682900310460}
