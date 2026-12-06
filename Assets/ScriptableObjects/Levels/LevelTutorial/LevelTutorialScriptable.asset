@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2b84d18fc2854488b969ea24137abb, type: 3}
+  m_Name: LevelTutorialScriptable
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Level.LevelScriptable
+  _waves:
+  - _turnCount: 11
+    _spawns:
+    - _enemyInfo: {fileID: 11400000, guid: a879eb0f54812e54ab5986ff28e4a6d1, type: 2}
+      _spawnPosition: 0
+      _spawnRow: 3
+      _spawnWithSpotlightEffect: 0
+    - _enemyInfo: {fileID: 11400000, guid: a879eb0f54812e54ab5986ff28e4a6d1, type: 2}
+      _spawnPosition: 4
+      _spawnRow: 3
+      _spawnWithSpotlightEffect: 0
+    - _enemyInfo: {fileID: 11400000, guid: a879eb0f54812e54ab5986ff28e4a6d1, type: 2}
+      _spawnPosition: 8
+      _spawnRow: 3
+      _spawnWithSpotlightEffect: 0
+  _challenges:
+  - {fileID: 11400000, guid: c66ab7cd0ab82ee4f978bff9878918f6, type: 2}
+  levelName: Tutorial
+  _coinsReward: 0
+  _levelKey: LevelTutorial

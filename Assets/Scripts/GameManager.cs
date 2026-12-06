@@ -83,6 +83,11 @@ namespace RPG
             ActionsManager.Instance.OnCurrentTileUpgradeSet?.Invoke(tileKey);
         }
 
+        public void SetCurrentParty(CharacterScriptable[] party)
+        {
+            _currentParty = party;
+        }
+
         #region Progression
 
         [ContextMenu("Add Coins")]
@@ -129,6 +134,24 @@ namespace RPG
             if (characterIndex != -1)
             {
                 SetCharacterAffectionLevel(characterIndex, affectionLevel);
+            }
+        }
+
+        public int GetCharacterAffectionLevel(int characterIndex)
+        {
+            return _charactersAffectionLevel[characterIndex];
+        }
+
+        public int GetCharacterAffectionLevel(CharacterScriptable character)
+        {
+            int characterIndex = Array.IndexOf(_availableCharacters, character);
+            if (characterIndex != -1)
+            {
+                return GetCharacterAffectionLevel(characterIndex);
+            }
+            else
+            {
+                return -1;
             }
         }
 

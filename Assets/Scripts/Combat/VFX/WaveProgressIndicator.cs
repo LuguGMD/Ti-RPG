@@ -29,19 +29,13 @@ namespace RPG.Combat
                 _audienceLines = FindAudienceLines();
 
             BuildLines();
-            Refresh(instant: true);
-        }
-
-        private void OnEnable()
-        {
-            if (ActionsManager.Instance != null)
-                ActionsManager.Instance.OnTurnPassed += OnTurnPassed;
+            //Refresh(instant: true);
+            ActionsManager.Instance.OnTurnPassed += OnTurnPassed;
         }
 
         private void OnDisable()
         {
-            if (ActionsManager.Instance != null)
-                ActionsManager.Instance.OnTurnPassed -= OnTurnPassed;
+            ActionsManager.Instance.OnTurnPassed -= OnTurnPassed;
         }
 
         private void Update()

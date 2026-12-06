@@ -68,7 +68,8 @@ namespace RPG.Dialogue.Editor
                     Dialogue secondDialogue = GetNextDialogue(node, dialogueEntry.Dialogue, DialogueNode.OUTPUT_NEXT_DIALOGUE);
                     dialogueEntry.Dialogue.Next = secondDialogue;
                     context.AddObjectToAsset("DialogueEntry", dialogueEntry);
-                    context.AddObjectToAsset("Dialogue" + _processedDialogues.Count, secondDialogue);
+                    if(secondDialogue != null)
+                        context.AddObjectToAsset("Dialogue" + _processedDialogues.Count, secondDialogue);
                     runtimeAsset.Entry = dialogueEntry;
                     break;
                 case DialogueOptionNode:

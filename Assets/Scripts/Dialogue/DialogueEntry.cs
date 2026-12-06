@@ -12,8 +12,7 @@ namespace RPG.Dialogue
 {
     public class DialogueEntry : MonoBehaviour, IInteractable
     {
-        [SerializeField] private DialogueGraphRuntime _graph;
-        [SerializeField] private DialogueGraphRuntime _graphDemotivated;
+        [SerializeField] private DialogueGraphRuntime[] _dialogues;
         [SerializeField] private CinemachineCamera _camera;
         [SerializeField] private CharacterScriptable _characterInfo;
 
@@ -33,22 +32,22 @@ namespace RPG.Dialogue
 
         public void Interact()
         {
-            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
-            {
-                PickDialogue();
-                StartDialogue();
-            }
-            else
-            {
-                //TO DO Adicionar dialogo de que o show ja vai comecar
-            }
+            PickDialogue();
+            StartDialogue();
         }
 
         private void PickDialogue()
         {
-            //TO DO adicioanr verificacao de vitoria ou derrota de uma fase
-            _graphPicked = _graph; 
-            //_graphPicked = _graphDemotivated; 
+            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+            {
+                int affectionLevel = GameManager.Instance.GetCharacterAffectionLevel(_characterInfo);
+                _graphPicked = _dialogues[(affectionLevel + 1) % _dialogues.Length];
+            }
+            else
+            {
+                _graphPicked = _dialogues[0];
+            }
+
         }
 
         public void StartDialogue()
