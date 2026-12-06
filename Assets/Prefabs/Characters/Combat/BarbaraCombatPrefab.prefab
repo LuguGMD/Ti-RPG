@@ -156,6 +156,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 1
+    _hitDelay: 0
   _songAttack:
     _actionName: 'Vibrato Vigoroso '
     _actionDescription: "Canta, motivando todos os aliados na \xE1rea"
@@ -422,6 +425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8da26bd876c59f042a8a888050c49b09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.CharacterVFXHandler
+  trailObject: {fileID: 0}
 --- !u!4 &6898312269805093917 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de47bb8a5a66c274394be943e8f5b23c, type: 3}
