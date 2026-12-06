@@ -393,7 +393,7 @@ MonoBehaviour:
     _actionName: Bi bi
     _actionDescription: "Avan\xE7a em linha, empurra o inimigo que bate e causa dano
       equivalente \xE0 distancia que percorreu"
-    _followRadius: 5
+    _followRadius: 7
     _effects:
     - _targetList: 01000000
       _canTargetSelf: 0
@@ -3057,6 +3057,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6d709cda179a58d4892829b1a4462824, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2294735656946024022}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6d709cda179a58d4892829b1a4462824, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 982223662610544667}
   m_SourcePrefab: {fileID: 100100000, guid: 6d709cda179a58d4892829b1a4462824, type: 3}
 --- !u!1 &1423320658657806904 stripped
 GameObject:
@@ -3180,3 +3183,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &982223662610544667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9068547609244267102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da26bd876c59f042a8a888050c49b09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.CharacterVFXController
+  trailObject: {fileID: 0}
