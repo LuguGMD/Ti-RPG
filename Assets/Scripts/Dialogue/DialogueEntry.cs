@@ -47,7 +47,6 @@ namespace RPG.Dialogue
             {
                 _graphPicked = _dialogues[0];
             }
-
         }
 
         public void StartDialogue()
@@ -57,7 +56,10 @@ namespace RPG.Dialogue
                 _isTalking = true;
                 DialogueController.Instance.DialogueSetup(_graphPicked.Entry.Dialogue);
                 DialogueController.Instance.DialogueStart();
-                CameraManager.Instance.SwitchCamera(_camera);
+                if (_camera != null)
+                {
+                    CameraManager.Instance.SwitchCamera(_camera);
+                }
             }
         }
 
@@ -65,13 +67,21 @@ namespace RPG.Dialogue
         {
             if (_isTalking)
             {
-                CameraManager.Instance.DisableCamera(_camera);
-                _isTalking = false;
+                if (_camera != null)
+                {
+                    CameraManager.Instance.DisableCamera(_camera);
+                }
 
                 if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
                 {
-                    GameManager.Instance.IncreaseCharacterAffectionLevel(_characterInfo);
+                    int affectionLevel = GameManager.Instance.GetCharacterAffectionLevel(_characterInfo);
+                    if (affectionLevel < ManagementManager.MaxAffectionIncreasesCount)
+                    {
+                        GameManager.Instance.IncreaseCharacterAffectionLevel(_characterInfo);
+                    }
                 }
+
+                _isTalking = false;
             }
         }
     }
