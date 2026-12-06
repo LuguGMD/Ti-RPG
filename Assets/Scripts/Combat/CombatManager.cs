@@ -415,6 +415,7 @@ namespace RPG.Combat
             _isActionInProgress = true;
             HideAllEnemiesPreviews();
 
+            CombatCameraDirector.FocusStageCenter();
             yield return Apresentador.EquippedSuper.Execute(previewTileInfo);
 
             ShowAllEnemiesPreviews();
