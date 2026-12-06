@@ -137,6 +137,24 @@ namespace RPG
             }
         }
 
+        public int GetCharacterAffectionLevel(int characterIndex)
+        {
+            return _charactersAffectionLevel[characterIndex];
+        }
+
+        public int GetCharacterAffectionLevel(CharacterScriptable character)
+        {
+            int characterIndex = Array.IndexOf(_availableCharacters, character);
+            if (characterIndex != -1)
+            {
+                return GetCharacterAffectionLevel(characterIndex);
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
         public void IncreaseCharacterAffectionLevel(int characterIndex)
         {
             SetCharacterAffectionLevel(characterIndex, _charactersAffectionLevel[characterIndex] + 1);
