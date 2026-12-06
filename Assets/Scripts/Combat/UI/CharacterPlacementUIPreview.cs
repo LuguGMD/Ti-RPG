@@ -67,7 +67,7 @@ namespace RPG.Combat.UI
         {
             for (int i = 0; i < _images.Count; i++)
             {
-                if (i < CombatConstants.MAX_CHARACTERS_COUNT - _charactersToAdd.Count)
+                if (i < GameManager.CurrentParty.Length - _charactersToAdd.Count)
                 {
                     _images[i].rectTransform.DOAnchorPosX(130, 0.5f).SetEase(Ease.InBack).OnComplete(() =>
                     {
@@ -76,7 +76,7 @@ namespace RPG.Combat.UI
                 }
                 else
                 {
-                    if (i == CombatConstants.MAX_CHARACTERS_COUNT - _charactersToAdd.Count)
+                    if (i == GameManager.CurrentParty.Length - _charactersToAdd.Count)
                     {
                         _images[i].rectTransform.DOAnchorPosX(-80, 1f).SetEase(Ease.OutBack);
                     }
