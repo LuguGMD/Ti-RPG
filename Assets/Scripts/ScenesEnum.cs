@@ -11,5 +11,6 @@ namespace RPG
         Lose = 4,
         Win = 5,
         MinigameDefault = 6,
+        Tutorial = 7,
     }
 }

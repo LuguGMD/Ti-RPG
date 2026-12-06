@@ -185,7 +185,7 @@ namespace RPG.Combat.Cameras
             Focus(shouldFocus ? apresentador.transform : null);
         }
 
-        private void Focus(Transform target)
+        public void Focus(Transform target)
         {
             if (_isEnemyViewLive) return;
 

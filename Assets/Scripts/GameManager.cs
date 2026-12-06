@@ -83,6 +83,11 @@ namespace RPG
             ActionsManager.Instance.OnCurrentTileUpgradeSet?.Invoke(tileKey);
         }
 
+        public void SetCurrentParty(CharacterScriptable[] party)
+        {
+            _currentParty = party;
+        }
+
         #region Progression
 
         [ContextMenu("Add Coins")]
