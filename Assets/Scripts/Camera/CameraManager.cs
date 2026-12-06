@@ -60,7 +60,7 @@ namespace RPG.Camera
 
             foreach (CinemachineCamera cam in cameras)
             {
-                cam.gameObject.SetActive(false);
+                cam?.gameObject?.SetActive(false);
             }
 
             SwitchCamera(cameras[cameraNumber]);

@@ -22,7 +22,9 @@ namespace RPG
         public Action OnRotationAnimationEnded;
         public Action<int> OnMapLineStuck;
         public Action<int> OnMapLineUnstuck;
+        public Action OnMapLinesFree;
         public Action OnRowRotated;
+        public Action<int> OnTryRotateLineStuck;
 
         public Action OnCombatWon;
         public Action OnCombatLost;
@@ -153,5 +155,7 @@ namespace RPG
         public Action OnError;
 
         #endregion
+
+        public Action OnCharacterAffectionIncreased;
     }
 }

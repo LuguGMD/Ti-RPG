@@ -10,7 +10,9 @@ namespace RPG.UI
             SaveManager.ResetSave();
 
             SaveManager.SaveData.IsFirstTime = false;
-            base.OnClick();
+
+            SaveManager.Instance.LoadAll();
+            GameManager.ChangeScene(ScenesEnum.Tutorial);
         }
     }
 }

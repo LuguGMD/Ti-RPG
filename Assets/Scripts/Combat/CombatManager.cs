@@ -165,7 +165,7 @@ namespace RPG.Combat
             }
         }
 
-        private void PlaceCharacter(Vector2Int position)
+        public void PlaceCharacter(Vector2Int position)
         {
             if (MapManager.Map.GetTile(position).IsOccupied)
             {
@@ -363,7 +363,16 @@ namespace RPG.Combat
         private IEnumerator BossFightStartCutscene()
         {
             Instantiate(_bossPrefab);
-            yield return new WaitForSeconds(1f);
+            yield return null;
+
+            if (CombatCameraDirector.HasBossCamera)
+            {
+                yield return CombatCameraDirector.PlayBossIntro();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+            }
         }
         #endregion
 
@@ -461,7 +470,7 @@ namespace RPG.Combat
                 _remainingCharacters.Add(character);
             }
 
-            if (_remainingCharacters.Count >= CombatConstants.MAX_CHARACTERS_COUNT)
+            if (_remainingCharacters.Count >= GameManager.CurrentParty.Length)
             {
                 ActionsManager.Instance.OnCombatStart?.Invoke();
             }
@@ -482,24 +491,24 @@ namespace RPG.Combat
         {
             if (_remainingCharacters.Count <= 0)
             {
-                EndCombat();
+                StartCoroutine(EndCombat());
             }
         }
 
-        public void EndCombat()
+        public IEnumerator EndCombat()
         {
             ActionsManager.Instance.OnCombatLost?.Invoke();
             _hasCombatEnded = true;
 
-            //TO DO remover depois
-            GameManager.ChangeScene(ScenesEnum.MainMenu);
+            yield return new WaitForSeconds(2f);
+            GameManager.ChangeScene(ScenesEnum.Lose);
         }
 
         private void CheckPlayerWon()
         {
             if (WaveManager.AreAllWavesSpawned && _remainingEnemies.Count == 0)
             {
-                WinCombat();
+                StartCoroutine(WinCombat());
             }
         }
 
@@ -536,7 +545,7 @@ namespace RPG.Combat
             }
         }
 
-        public void WinCombat()
+        public IEnumerator WinCombat()
         {
             ActionsManager.Instance.OnCombatWon?.Invoke();
             _hasCombatEnded = true;
@@ -544,8 +553,8 @@ namespace RPG.Combat
             if (!GameManager.CompletedLevels.Contains(GameManager.SelectedLevel.LevelKey))
                 GameManager.Instance.AddCoins(GameManager.SelectedLevel.CoinsReward);
 
-            //TO DO remover depois
-            GameManager.ChangeScene(ScenesEnum.Win);
+            yield return new WaitForSeconds(2f);
+                GameManager.ChangeScene(ScenesEnum.Win);
         }
 
         #endregion

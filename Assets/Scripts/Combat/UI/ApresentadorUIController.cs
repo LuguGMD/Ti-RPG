@@ -134,6 +134,7 @@ namespace RPG.Combat.UI
             if (_linesStuck.Contains(rowIndex))
             {
                 CombatManager.Instance.CameraShake(shakeCameraForce);
+                ActionsManager.Instance.OnTryRotateLineStuck?.Invoke(rowIndex);
                 return;
             }
 
@@ -177,6 +178,7 @@ namespace RPG.Combat.UI
 
         private void FreeLines()
         {
+            ActionsManager.Instance.OnMapLinesFree?.Invoke();
             _linesStuck.Clear();
         }
 
