@@ -120,10 +120,10 @@ namespace RPG.Management.Progression
             pendingNode = null;
         }
 
-        public void RefreshAll()
+        public void RefreshAll(bool playUnlockAnimations = false)
         {
             foreach (var node in nodeMap.Values)
-                node.RefreshVisual();
+                node.RefreshVisual(playUnlockAnimations);
         }
 
         public List<string> GetPurchasedUpgradeIDs()

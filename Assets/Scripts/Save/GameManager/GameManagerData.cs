@@ -6,8 +6,9 @@ namespace RPG.Save
     [System.Serializable]
     public class GameManagerData
     {
-        public int Coins;
+        public int Coins = 1;
         public string[] CompletedChallenges;
         public string[] CompletedLevels;
+        public int[] CharactersAffectionLevel;
     }
 }

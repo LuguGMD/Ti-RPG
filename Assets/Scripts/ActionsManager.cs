@@ -153,5 +153,7 @@ namespace RPG
         public Action OnError;
 
         #endregion
+
+        public Action OnCharacterAffectionIncreased;
     }
 }
