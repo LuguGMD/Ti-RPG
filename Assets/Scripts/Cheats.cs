@@ -57,7 +57,7 @@ namespace RPG
             if(UnityEngine.Input.GetKeyDown(KeyCode.F5))
             {
                 if(CombatManager.Instance != null)
-                    CombatManager.Instance.WinCombat();
+                    StartCoroutine(CombatManager.Instance.WinCombat());
             }
         }
     }

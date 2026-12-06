@@ -31,7 +31,9 @@ MonoBehaviour:
         m_Name: 
         m_GraphNodeModels:
         - rid: 8565090178556231901
-        m_GraphWireModels: []
+        - rid: 8565090178556231912
+        m_GraphWireModels:
+        - rid: 8565090178556231916
         m_GraphStickyNoteModels: []
         m_GraphPlacematModels: []
         m_GraphVariableModels: []
@@ -42,9 +44,9 @@ MonoBehaviour:
         m_LastKnownBounds:
           serializedVersion: 2
           x: 110
-          y: 188
-          width: 581
-          height: 111
+          y: 180
+          width: 1265
+          height: 135
         m_GraphElementMetaData:
         - m_Guid:
             m_Value0: 14097377210911486725
@@ -53,6 +55,22 @@ MonoBehaviour:
             serializedVersion: 2
             Hash: 05f310d9e1f1a3c3bcfbfd0031d9dd2e
           m_Category: 0
+          m_Index: 0
+        - m_Guid:
+            m_Value0: 7705393342895275277
+            m_Value1: 15633357513743139573
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: 0dbdeea16b0eef6af5025865d4d7f4d8
+          m_Category: 0
+          m_Index: 1
+        - m_Guid:
+            m_Value0: 9411514374680805314
+            m_Value1: 13927652058546800395
+          m_HashGuid:
+            serializedVersion: 2
+            Hash: c2ff549d756a9c820b87eb60c1f548c1
+          m_Category: 2
           m_Index: 0
         m_EntryPoint:
           rid: 8565090178556231901
@@ -122,3 +140,84 @@ MonoBehaviour:
     - rid: 8565090178556231904
       type: {class: DialogueEntryNode, ns: RPG.Dialogue.Editor, asm: Assembly-CSharp-Editor}
       data: 
+    - rid: 8565090178556231912
+      type: {class: UserNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 7705393342895275277
+          m_Value1: 15633357513743139573
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: 0dbdeea16b0eef6af5025865d4d7f4d8
+        m_Version: 2
+        m_Position: {x: 753.91046, y: 180.43282}
+        m_Title: 
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - Key
+          - Display
+          m_ValueList:
+          - rid: 8565090178556231913
+          - rid: 8565090178556231914
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_Node:
+          rid: 8565090178556231915
+    - rid: 8565090178556231913
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: tutorial_apresentador_1
+    - rid: 8565090178556231914
+      type: {class: 'Constant`1[[RPG.Management.EntityScriptable, Assembly-CSharp]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: {fileID: 11400000, guid: 320773f51d180874dbc72ce03f22a8a7, type: 2}
+    - rid: 8565090178556231915
+      type: {class: DialogueNode, ns: RPG.Dialogue.Editor, asm: Assembly-CSharp-Editor}
+      data: 
+    - rid: 8565090178556231916
+      type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Guid:
+          m_Value0: 9411514374680805314
+          m_Value1: 13927652058546800395
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: c2ff549d756a9c820b87eb60c1f548c1
+        m_Version: 2
+        m_FromPortReference:
+          m_NodeModelGuid:
+            m_Value0: 14097377210911486725
+            m_Value1: 3377094100091009980
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 05f310d9e1f1a3c3bcfbfd0031d9dd2e
+          m_UniqueId: Next Dialogue
+          m_PortDirection: 2
+          m_PortOrientation: 0
+          m_Title: Next Dialogue
+        m_ToPortReference:
+          m_NodeModelGuid:
+            m_Value0: 7705393342895275277
+            m_Value1: 15633357513743139573
+          m_NodeModelHashGuid:
+            serializedVersion: 2
+            Hash: 0dbdeea16b0eef6af5025865d4d7f4d8
+          m_UniqueId: Previous Dialogue
+          m_PortDirection: 1
+          m_PortOrientation: 0
+          m_Title: Previous Dialogue
