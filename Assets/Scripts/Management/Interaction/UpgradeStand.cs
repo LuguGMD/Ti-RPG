@@ -58,6 +58,11 @@ namespace RPG.Management.Interaction
 
         private void OnDialogueEnd()
         {
+            Invoke(nameof(HardCoded), 0.01f);
+        }
+
+        private void HardCoded()
+        {
             OpenUpgradePanel();
         }
 

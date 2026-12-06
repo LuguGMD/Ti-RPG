@@ -24,6 +24,7 @@ namespace RPG
         public Action<int> OnMapLineUnstuck;
         public Action OnMapLinesFree;
         public Action OnRowRotated;
+        public Action<int> OnTryRotateLineStuck;
 
         public Action OnCombatWon;
         public Action OnCombatLost;
