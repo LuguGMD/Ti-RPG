@@ -25,6 +25,7 @@ namespace RPG.Level
         [SerializeField] private RectTransform _characterOptionsContainer;
         private List<CharacterOptionButton> _characterOptions = new List<CharacterOptionButton>();
         [SerializeField] private List<CharacterStatPanel> _characterStatPanels = new List<CharacterStatPanel>();
+        [SerializeField] private List<AffectionLevelIcon> _affectionLevelIcons = new List<AffectionLevelIcon>();
 
         [SerializeField] private RectTransform _partyMemberModelPreview;
 
@@ -138,6 +139,18 @@ namespace RPG.Level
             foreach (CharacterStatPanel statPanel in _characterStatPanels)
             {
                 statPanel.UpdateInfo(character);
+            }
+
+            for (int i = 0; i < _affectionLevelIcons.Count; i++)
+            {
+               if(i < GameManager.CharactersAffectionLevel[Array.IndexOf(GameManager.AvailableCharacters, character)])
+                {
+                    _affectionLevelIcons[i].SetActive(true);
+                }
+                else
+                {
+                    _affectionLevelIcons[i].SetActive(false);
+                }
             }
 
             _partyMemberNameText.text = character.EntityName;

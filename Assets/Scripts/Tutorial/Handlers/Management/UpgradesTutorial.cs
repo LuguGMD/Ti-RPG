@@ -6,20 +6,25 @@ namespace RPG.Tutorial.Handlers
     {
         private void Start()
         {
-            if(GameManager.Coins >= 1)
-            {
-                Show();
-            }
+            CheckCompletion();
         }
 
         public override void SubscribeCallbacks()
         {
-            
+            ActionsManager.Instance.OnCoinsAmountChanged += CheckCompletion;
         }
 
         public override void UnsubscribeCallbacks()
         {
-            
+            ActionsManager.Instance.OnCoinsAmountChanged -= CheckCompletion;
+        }
+
+        private void CheckCompletion()
+        {
+            if (GameManager.Coins >= 1)
+            {
+                Show();
+            }
         }
     }
 }

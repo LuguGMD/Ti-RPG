@@ -12,6 +12,7 @@ namespace RPG.Save
 
             dataSave.CompletedChallenges = GameManager.CompletedChallenges.ToArray();
             dataSave.CompletedLevels = GameManager.CompletedLevels.ToArray();
+            dataSave.CharactersAffectionLevel = GameManager.CharactersAffectionLevel;
         }
 
         public override void DataToClass(GameManager classSave)
@@ -32,6 +33,14 @@ namespace RPG.Save
                 foreach (string challengeKey in dataSave.CompletedLevels)
                 {
                     GameManager.Instance.CompleteLevel(challengeKey);
+                }
+            }
+
+            if(dataSave.CharactersAffectionLevel != null)
+            {
+                for (int i = 0; i < dataSave.CharactersAffectionLevel.Length; i++)
+                {
+                    GameManager.Instance.SetCharacterAffectionLevel(i, dataSave.CharactersAffectionLevel[i]);
                 }
             }
         }

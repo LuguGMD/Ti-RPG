@@ -5,6 +5,8 @@ using RPG.Management.Interaction;
 using Unity.Cinemachine;
 using UnityEngine;
 using RPG.Save;
+using RPG.Management;
+using CharacterScriptable = RPG.Combat.CharacterScriptable;
 
 namespace RPG.Dialogue
 {
@@ -31,8 +33,15 @@ namespace RPG.Dialogue
 
         public void Interact()
         {
-            PickDialogue();
-            StartDialogue();
+            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+            {
+                PickDialogue();
+                StartDialogue();
+            }
+            else
+            {
+                //TO DO Adicionar dialogo de que o show ja vai comecar
+            }
         }
 
         private void PickDialogue()
@@ -59,6 +68,11 @@ namespace RPG.Dialogue
             {
                 CameraManager.Instance.DisableCamera(_camera);
                 _isTalking = false;
+
+                if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+                {
+                    GameManager.Instance.IncreaseCharacterAffectionLevel(_characterInfo);
+                }
             }
         }
     }
