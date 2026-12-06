@@ -177,6 +177,7 @@ namespace RPG.Combat.UI
 
         private void FreeLines()
         {
+            ActionsManager.Instance.OnMapLinesFree?.Invoke();
             _linesStuck.Clear();
         }
 
