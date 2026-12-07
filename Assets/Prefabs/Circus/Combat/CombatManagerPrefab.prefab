@@ -165,23 +165,25 @@ MonoBehaviour:
   _arrowPrefab: {fileID: 7194028516392048155, guid: 6eea2cc1546e9e94eb0f976258d60c10, type: 3}
   _styleSettings:
     GroundOffset: 0.25
-    BaseArcHeight: 0.95
+    BaseArcHeight: 0.9
     ArcHeightPerMeter: 0.18
     MaxArcHeight: 4.2
+    CurvedPathMaxArcHeight: 1.35
     PushArcHeight: 0.8
     MinArcLength: 1.45
     BlockedImpactFraction: 0.65
     PushStartOffset: 0.22
-    MinSamplesPerSegment: 20
-    MaxSamplesPerSegment: 56
-    SamplesPerMeter: 7
+    MinSamplesPerSegment: 24
+    MaxSamplesPerSegment: 96
+    SamplesPerMeter: 8
     PrimaryWidth: 0.85
-    PrimaryBodyColor: {r: 0.96, g: 0.96, b: 0.96, a: 1}
-    PrimaryTailDarken: 0.25
+    PrimaryBodyWhiten: 0.1
+    PrimaryHeadOutlineDarken: 0.42
+    PrimaryTailOutlineDarken: 0.58
     SecondaryWidth: 0.7
-    PushHeadOutlineColor: {r: 1, g: 0.2, b: 0.3, a: 1}
-    PushTailOutlineColor: {r: 0.62, g: 0.08, b: 0.2, a: 1}
-    PushBodyColor: {r: 1, g: 0.84, b: 0.86, a: 1}
-    BlockedPushHeadOutlineColor: {r: 1, g: 0.52, b: 0.15, a: 1}
-    BlockedPushTailOutlineColor: {r: 0.65, g: 0.25, b: 0.12, a: 1}
-    BlockedPushBodyColor: {r: 1, g: 0.92, b: 0.82, a: 1}
+    PushBodyColor: {r: 1, g: 0.26, b: 0.34, a: 1}
+    PushHeadOutlineColor: {r: 0.55, g: 0.04, b: 0.12, a: 1}
+    PushTailOutlineColor: {r: 0.35, g: 0.02, b: 0.08, a: 1}
+    BlockedPushBodyColor: {r: 0.35, g: 0.62, b: 1, a: 1}
+    BlockedPushHeadOutlineColor: {r: 0.12, g: 0.26, b: 0.62, a: 1}
+    BlockedPushTailOutlineColor: {r: 0.07, g: 0.16, b: 0.42, a: 1}

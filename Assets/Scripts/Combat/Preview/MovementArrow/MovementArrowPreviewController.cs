@@ -9,287 +9,233 @@ namespace RPG.Combat.Preview
 {
     public class MovementArrowPreviewController : MonoBehaviour
     {
-        [Header("Arrow Prefab")]
         [SerializeField] private MovementArrowRenderer _arrowPrefab;
-
-        [Header("Visual & Simulation Settings")]
         [SerializeField] private MovementArrowStyleSettings _styleSettings = new MovementArrowStyleSettings();
 
-        private readonly MovementArrowSimulator _simulator = new MovementArrowSimulator();
-        private readonly List<MovementArrowRenderer> _arrowPool = new List<MovementArrowRenderer>(8);
-        private readonly List<MovementArrowChain> _chainPool = new List<MovementArrowChain>(8);
-        private readonly List<MovementArrowChain> _activeChains = new List<MovementArrowChain>(8);
+        private MovementArrowSimulator _simulator = new MovementArrowSimulator();
+        private List<MovementArrowRenderer> _arrowPool = new List<MovementArrowRenderer>();
+        private List<MovementArrowChain> _activeChains = new List<MovementArrowChain>();
 
         private Transform _arrowsContainer;
-        private ActionPreviewTile _currentHoveredPreviewTile;
-        private Vector2Int _lastHoveredPosition;
-        private bool _hasHoveredPosition = false;
-        private int _cachedSelectedActionIndex = -1;
+        private ActionPreviewTile _currentHoveredTile;
+        private Vector2Int _lastHoveredPos;
+        private bool _hasHoveredPos = false;
+        private int _lastActionIndex = -1;
         private int _activeArrowCount = 0;
-        private int _chainPoolCursor = 0;
-        private bool _subscribedToCursorHover = false;
+        private bool _cursorSubscribed = false;
 
         private void Awake()
         {
-            GameObject containerObj = new GameObject("MovementArrowsContainer");
-            containerObj.transform.SetParent(transform, false);
-            _arrowsContainer = containerObj.transform;
+            _arrowsContainer = new GameObject("MovementArrowsContainer").transform;
+            _arrowsContainer.SetParent(transform, false);
         }
 
         private void Start()
         {
-            TrySubscribeCursorHover();
+            SubscribeCursorHover();
         }
 
         private void OnEnable()
         {
-            ActionsManager actions = ActionsManager.Instance;
-            actions.OnTileHovered += HandleTileHovered;
-            actions.OnEntityHovered += HandleEntityHovered;
-            actions.OnCharacterSelected += HandleCharacterSelected;
-            actions.OnCharacterDeselected += ClearAndHideArrows;
-            actions.OnApresentadorSelected += ClearAndHideArrows;
-            actions.OnActionStart += ClearAndHideArrows;
-            actions.OnActionTileSelected += HandleActionTileSelected;
-            actions.OnRotationAnimationStarted += HideActiveArrows;
-            actions.OnMapChanged += RefreshCurrentHover;
-            actions.OnPlayerTurnEnded += ClearAndHideArrows;
-            actions.OnEnemyTurnStarted += ClearAndHideArrows;
-            actions.OnCombatWon += ClearAndHideArrows;
-            actions.OnCombatLost += ClearAndHideArrows;
+            ActionsManager.Instance.OnTileHovered += OnTileHovered;
+            ActionsManager.Instance.OnEntityHovered += OnEntityHovered;
+            ActionsManager.Instance.OnCharacterSelected += OnCharacterSelected;
+            ActionsManager.Instance.OnCharacterDeselected += ClearArrows;
+            ActionsManager.Instance.OnApresentadorSelected += ClearArrows;
+            ActionsManager.Instance.OnActionStart += ClearArrows;
+            ActionsManager.Instance.OnActionTileSelected += OnActionTileSelected;
+            ActionsManager.Instance.OnRotationAnimationStarted += HideArrows;
+            ActionsManager.Instance.OnMapChanged += RefreshHover;
+            ActionsManager.Instance.OnPlayerTurnEnded += ClearArrows;
+            ActionsManager.Instance.OnEnemyTurnStarted += ClearArrows;
+            ActionsManager.Instance.OnCombatWon += ClearArrows;
+            ActionsManager.Instance.OnCombatLost += ClearArrows;
 
-            TrySubscribeCursorHover();
+            SubscribeCursorHover();
         }
 
         private void OnDisable()
         {
-            ActionsManager actions = ActionsManager.Instance;
-            if (actions != null)
+            if (ActionsManager.Instance != null)
             {
-                actions.OnTileHovered -= HandleTileHovered;
-                actions.OnEntityHovered -= HandleEntityHovered;
-                actions.OnCharacterSelected -= HandleCharacterSelected;
-                actions.OnCharacterDeselected -= ClearAndHideArrows;
-                actions.OnApresentadorSelected -= ClearAndHideArrows;
-                actions.OnActionStart -= ClearAndHideArrows;
-                actions.OnActionTileSelected -= HandleActionTileSelected;
-                actions.OnRotationAnimationStarted -= HideActiveArrows;
-                actions.OnMapChanged -= RefreshCurrentHover;
-                actions.OnPlayerTurnEnded -= ClearAndHideArrows;
-                actions.OnEnemyTurnStarted -= ClearAndHideArrows;
-                actions.OnCombatWon -= ClearAndHideArrows;
-                actions.OnCombatLost -= ClearAndHideArrows;
+                ActionsManager.Instance.OnTileHovered -= OnTileHovered;
+                ActionsManager.Instance.OnEntityHovered -= OnEntityHovered;
+                ActionsManager.Instance.OnCharacterSelected -= OnCharacterSelected;
+                ActionsManager.Instance.OnCharacterDeselected -= ClearArrows;
+                ActionsManager.Instance.OnApresentadorSelected -= ClearArrows;
+                ActionsManager.Instance.OnActionStart -= ClearArrows;
+                ActionsManager.Instance.OnActionTileSelected -= OnActionTileSelected;
+                ActionsManager.Instance.OnRotationAnimationStarted -= HideArrows;
+                ActionsManager.Instance.OnMapChanged -= RefreshHover;
+                ActionsManager.Instance.OnPlayerTurnEnded -= ClearArrows;
+                ActionsManager.Instance.OnEnemyTurnStarted -= ClearArrows;
+                ActionsManager.Instance.OnCombatWon -= ClearArrows;
+                ActionsManager.Instance.OnCombatLost -= ClearArrows;
             }
 
             UnsubscribeCursorHover();
-            ClearAndHideArrows();
+            ClearArrows();
         }
 
         private void LateUpdate()
         {
-            if (!_subscribedToCursorHover)
-            {
-                TrySubscribeCursorHover();
-            }
+            if (!_cursorSubscribed)
+                SubscribeCursorHover();
 
-            CharacterController selectedCharacter = CombatManager.Instance != null
-                ? CombatManager.SelectedCharacter
-                : null;
+            CharacterController selectedCharacter = CombatManager.Instance != null ? CombatManager.SelectedCharacter : null;
 
-            if (selectedCharacter == null
-                || !CombatManager.HasCombatStarted
-                || CombatManager.IsActionInProgress
-                || CombatManager.CurrentTurnState != CombatTurnStateEnum.PlayerTurn)
+            if (selectedCharacter == null || !CombatManager.HasCombatStarted || CombatManager.IsActionInProgress || CombatManager.CurrentTurnState != CombatTurnStateEnum.PlayerTurn)
             {
                 if (_activeArrowCount > 0)
-                {
-                    HideActiveArrows();
-                }
-                _currentHoveredPreviewTile = null;
-                _cachedSelectedActionIndex = -1;
+                    HideArrows();
+
+                _currentHoveredTile = null;
+                _lastActionIndex = -1;
                 return;
             }
 
-            if (selectedCharacter.SelectedActionIndex != _cachedSelectedActionIndex)
+            if (selectedCharacter.SelectedActionIndex != _lastActionIndex)
             {
-                _cachedSelectedActionIndex = selectedCharacter.SelectedActionIndex;
-                if (_hasHoveredPosition)
-                {
-                    RefreshCurrentHover();
-                }
+                _lastActionIndex = selectedCharacter.SelectedActionIndex;
+                if (_hasHoveredPos)
+                    RefreshHover();
             }
 
-            // Detect when PreviewActionHandler.HidePreview() was called directly (e.g. Cancel button)
             if (_activeArrowCount > 0)
             {
-                if (_currentHoveredPreviewTile == null
-                    || !_currentHoveredPreviewTile.gameObject.activeInHierarchy
-                    || !_currentHoveredPreviewTile.CanBeSelected)
+                if (_currentHoveredTile == null || !_currentHoveredTile.gameObject.activeInHierarchy || !_currentHoveredTile.CanBeSelected)
                 {
-                    _currentHoveredPreviewTile = null;
-                    HideActiveArrows();
+                    _currentHoveredTile = null;
+                    HideArrows();
                 }
             }
         }
 
-        private void TrySubscribeCursorHover()
+        private void SubscribeCursorHover()
         {
-            if (_subscribedToCursorHover)
-            {
-                return;
-            }
+            if (_cursorSubscribed) return;
 
             if (CursorInput.Instance != null && CursorInput.Actions != null && CursorInput.Actions.HoverTarget != null)
             {
-                CursorInput.Actions.HoverTarget.OnUpdate(HandleCursorHoverTargetChanged);
-                _subscribedToCursorHover = true;
+                CursorInput.Actions.HoverTarget.OnUpdate(OnCursorTargetChanged);
+                _cursorSubscribed = true;
             }
         }
 
         private void UnsubscribeCursorHover()
         {
-            if (!_subscribedToCursorHover)
-            {
-                return;
-            }
+            if (!_cursorSubscribed) return;
 
             if (CursorInput.Instance != null && CursorInput.Actions != null && CursorInput.Actions.HoverTarget != null)
             {
-                CursorInput.Actions.HoverTarget.Remove.OnUpdate(HandleCursorHoverTargetChanged);
+                CursorInput.Actions.HoverTarget.Remove.OnUpdate(OnCursorTargetChanged);
             }
 
-            _subscribedToCursorHover = false;
+            _cursorSubscribed = false;
         }
 
-        private void HandleCursorHoverTargetChanged(GameObject target)
+        private void OnCursorTargetChanged(GameObject target)
         {
             if (target == null)
             {
-                _hasHoveredPosition = false;
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                ClearArrows();
                 return;
             }
 
-            bool isBoardElement = target.GetComponentInParent<StageTile>() != null
+            bool isBoardObject = target.GetComponentInParent<StageTile>() != null
                 || target.GetComponentInParent<EntityController>() != null
                 || target.GetComponentInParent<PreviewTile>() != null;
 
-            if (!isBoardElement)
+            if (!isBoardObject)
             {
-                _hasHoveredPosition = false;
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                ClearArrows();
             }
         }
 
-        private void HandleCharacterSelected(CharacterController character)
+        private void OnCharacterSelected(CharacterController character)
         {
-            _currentHoveredPreviewTile = null;
-            _cachedSelectedActionIndex = character != null ? character.SelectedActionIndex : -1;
-            HideActiveArrows();
+            _currentHoveredTile = null;
+            _lastActionIndex = character != null ? character.SelectedActionIndex : -1;
+            HideArrows();
         }
 
-        private void HandleActionTileSelected(PreviewTileInfo _)
+        private void OnActionTileSelected(PreviewTileInfo info)
         {
-            ClearAndHideArrows();
+            ClearArrows();
         }
 
-        private void HandleEntityHovered(EntityController entity)
+        private void OnEntityHovered(EntityController entity)
         {
-            if (entity == null || entity.IsDefeated)
+            if (entity == null || entity.IsDefeated) return;
+            OnTileHovered(entity.Position);
+        }
+
+        private void OnTileHovered(Vector2Int hoveredPosition)
+        {
+            if (MapManager.Instance == null || MapManager.Map == null) return;
+
+            _lastHoveredPos = hoveredPosition.ClampMap();
+            _hasHoveredPos = true;
+
+            UpdatePreview(_lastHoveredPos);
+        }
+
+        private void RefreshHover()
+        {
+            if (!_hasHoveredPos)
             {
+                HideArrows();
                 return;
             }
 
-            HandleTileHovered(entity.Position);
+            UpdatePreview(_lastHoveredPos);
         }
 
-        private void HandleTileHovered(Vector2Int hoveredPosition)
+        private void UpdatePreview(Vector2Int tilePosition)
         {
-            if (MapManager.Instance == null || MapManager.Map == null)
+            if (_arrowPrefab == null || CombatManager.Instance == null || !CombatManager.HasCombatStarted || CombatManager.IsActionInProgress || CombatManager.CurrentTurnState != CombatTurnStateEnum.PlayerTurn)
             {
-                return;
-            }
-
-            _lastHoveredPosition = hoveredPosition.ClampMap();
-            _hasHoveredPosition = true;
-
-            RefreshPreviewForPosition(_lastHoveredPosition);
-        }
-
-        private void RefreshCurrentHover()
-        {
-            if (!_hasHoveredPosition)
-            {
-                HideActiveArrows();
-                return;
-            }
-
-            RefreshPreviewForPosition(_lastHoveredPosition);
-        }
-
-        private void RefreshPreviewForPosition(Vector2Int tilePosition)
-        {
-            if (_arrowPrefab == null
-                || CombatManager.Instance == null
-                || !CombatManager.HasCombatStarted
-                || CombatManager.IsActionInProgress
-                || CombatManager.CurrentTurnState != CombatTurnStateEnum.PlayerTurn)
-            {
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                _currentHoveredTile = null;
+                HideArrows();
                 return;
             }
 
             CharacterController selectedCharacter = CombatManager.SelectedCharacter;
             if (selectedCharacter == null)
             {
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                _currentHoveredTile = null;
+                HideArrows();
                 return;
             }
 
             int actionIndex = selectedCharacter.SelectedActionIndex;
             if (actionIndex < 0 || actionIndex >= selectedCharacter.Actions.Count)
             {
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                _currentHoveredTile = null;
+                HideArrows();
                 return;
             }
 
-            ActionPreviewTile matchingPreviewTile = FindSelectablePreviewTileAt(tilePosition);
-            if (matchingPreviewTile == null || matchingPreviewTile.Info == null)
+            ActionPreviewTile previewTile = GetPreviewTileAt(tilePosition);
+            if (previewTile == null || previewTile.Info == null)
             {
-                _currentHoveredPreviewTile = null;
-                HideActiveArrows();
+                _currentHoveredTile = null;
+                HideArrows();
                 return;
             }
 
-            _currentHoveredPreviewTile = matchingPreviewTile;
-            _cachedSelectedActionIndex = actionIndex;
+            _currentHoveredTile = previewTile;
+            _lastActionIndex = actionIndex;
 
             CombatAction selectedAction = selectedCharacter.Actions[actionIndex];
-            _chainPoolCursor = 0;
-
-            _simulator.BuildPreviewChains(
-                selectedCharacter,
-                selectedAction,
-                matchingPreviewTile.Info,
-                _styleSettings,
-                _activeChains,
-                RentChainFromPool
-            );
+            _simulator.BuildPreviewChains(selectedCharacter, selectedAction, previewTile.Info, _styleSettings, _activeChains);
 
             RenderChains(_activeChains);
         }
 
-        private static ActionPreviewTile FindSelectablePreviewTileAt(Vector2Int position)
+        private static ActionPreviewTile GetPreviewTileAt(Vector2Int position)
         {
-            ActionPreviewTile[] activeTiles = FindObjectsByType<ActionPreviewTile>(
-                FindObjectsInactive.Exclude,
-                FindObjectsSortMode.None
-            );
+            ActionPreviewTile[] activeTiles = FindObjectsByType<ActionPreviewTile>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 
             for (int i = 0; i < activeTiles.Length; i++)
             {
@@ -303,27 +249,11 @@ namespace RPG.Combat.Preview
             return null;
         }
 
-        private MovementArrowChain RentChainFromPool()
-        {
-            if (_chainPoolCursor < _chainPool.Count)
-            {
-                MovementArrowChain existing = _chainPool[_chainPoolCursor++];
-                existing.Clear();
-                return existing;
-            }
-
-            MovementArrowChain created = new MovementArrowChain();
-            _chainPool.Add(created);
-            _chainPoolCursor++;
-            return created;
-        }
-
-        private MovementArrowRenderer GetArrowInstance(int index)
+        private MovementArrowRenderer GetArrow(int index)
         {
             while (_arrowPool.Count <= index)
             {
                 MovementArrowRenderer instance = Instantiate(_arrowPrefab, _arrowsContainer);
-                instance.name = $"MovementArrow_{_arrowPool.Count}";
                 instance.Hide();
                 _arrowPool.Add(instance);
             }
@@ -333,45 +263,38 @@ namespace RPG.Combat.Preview
 
         private void RenderChains(List<MovementArrowChain> chains)
         {
-            int neededCount = chains.Count;
+            int count = chains.Count;
 
-            for (int i = 0; i < neededCount; i++)
+            for (int i = 0; i < count; i++)
             {
-                MovementArrowRenderer arrow = GetArrowInstance(i);
-                arrow.RenderChain(
-                    chains[i],
-                    _styleSettings.MinSamplesPerSegment,
-                    _styleSettings.MaxSamplesPerSegment,
-                    _styleSettings.SamplesPerMeter
-                );
+                MovementArrowRenderer arrow = GetArrow(i);
+                arrow.RenderChain(chains[i], _styleSettings.MinSamplesPerSegment, _styleSettings.MaxSamplesPerSegment, _styleSettings.SamplesPerMeter);
             }
 
-            for (int i = neededCount; i < _arrowPool.Count; i++)
+            for (int i = count; i < _arrowPool.Count; i++)
             {
                 _arrowPool[i].Hide();
             }
 
-            _activeArrowCount = neededCount;
+            _activeArrowCount = count;
         }
 
-        private void HideActiveArrows()
+        private void HideArrows()
         {
             for (int i = 0; i < _arrowPool.Count; i++)
             {
                 if (_arrowPool[i] != null)
-                {
                     _arrowPool[i].Hide();
-                }
             }
 
             _activeArrowCount = 0;
         }
 
-        private void ClearAndHideArrows()
+        private void ClearArrows()
         {
-            _hasHoveredPosition = false;
-            _currentHoveredPreviewTile = null;
-            HideActiveArrows();
+            _hasHoveredPos = false;
+            _currentHoveredTile = null;
+            HideArrows();
         }
     }
 }
