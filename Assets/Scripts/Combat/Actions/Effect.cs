@@ -173,5 +173,57 @@ namespace RPG.Combat.Actions
             return clone;
         }
 
+        public float GetPreviewDamage(
+            StageEntityController user,
+            StageEntityController target,
+            Vector2Int startPosition,
+            DirectionEnum startDirection)
+        {
+            if (user == null || target == null)
+                return 0f;
+
+            if (_doNeedSpotlight && !user.TileObject.IsOnSpotlight)
+                return 0f;
+
+            List<Vector2Int> checkedTiles = new List<Vector2Int>();
+
+            for (int i = 0; i < _area.Count; i++)
+            {
+                Vector2Int checkPosition = startPosition;
+
+                checkPosition += _isRelativeToMovement
+                    ? _area[i].RelativeTo(startDirection)
+                    : _area[i];
+
+                if (checkedTiles.Contains(checkPosition))
+                    continue;
+
+                checkedTiles.Add(checkPosition);
+
+                if (checkPosition != target.Position)
+                    continue;
+
+                if (!CombatManager.CanTarget(
+                    user.Info,
+                    target.Info,
+                    this
+                ))
+                {
+                    return 0f;
+                }
+
+                float totalDamage = 0f;
+
+                foreach (EffectCommand command in _commands)
+                {
+                    totalDamage += command.GetPreviewDamage(user, target);
+                }
+
+                return totalDamage;
+            }
+
+            return 0f;
+        }
+
     }
 }
