@@ -1839,7 +1839,7 @@ PrefabInstance:
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: _selectedLevel
       value: 
-      objectReference: {fileID: 11400000, guid: b45db701fc957124ebea2c9ff3c24524, type: 2}
+      objectReference: {fileID: 11400000, guid: a36f85563ef9abd4dbc9d0965a8103de, type: 2}
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: _currentParty.Array.size
       value: 3
@@ -2630,7 +2630,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8518118, b: 0.5058824, a: 1}
-  m_Intensity: 3000
+  m_Intensity: 2200
   m_Range: 21.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -4535,6 +4535,11 @@ MonoBehaviour:
       Data4: -1748577958
     Path: event:/Scene/Spotlight/SpotlightOff
   _visual: {fileID: 864771956}
+  _closeDuration: 0.2
+  _hiddenDuration: 0.3
+  _openDuration: 0.25
+  _closeEase: 26
+  _openEase: 27
 --- !u!1001 &1126420124
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6167,11 +6172,11 @@ MonoBehaviour:
   _playerAxisController: {fileID: 607876366}
   _playerFocus: {fileID: 1708873431}
   _enemyFocus: {fileID: 2080133469}
-  _focusApresentadorOnSelect: 1
   _baseBlendTime: 0.5
   _enemyFocusSettleTime: 0.4
   _returnSettleTime: 0.15
   _bossIntroTime: 1.5
+  _defeatFocusTime: 1
 --- !u!1001 &1568753879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7953,7 +7958,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8518118, b: 0.5058824, a: 1}
-  m_Intensity: 3000
+  m_Intensity: 2200
   m_Range: 21.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -9330,7 +9335,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.8518118, b: 0.5058824, a: 1}
-  m_Intensity: 3000
+  m_Intensity: 2200
   m_Range: 21.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
