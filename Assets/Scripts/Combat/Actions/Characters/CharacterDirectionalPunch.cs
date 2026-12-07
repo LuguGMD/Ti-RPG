@@ -40,8 +40,6 @@ namespace RPG.Combat.Actions
                 if (_windUpTime > 0f)
                     yield return new WaitForSeconds(_windUpTime / CombatManager.CombatSpeed);
 
-                bool moveDone = false;
-                _user.StartCoroutine(MoveRoutine(root.Direction, () => moveDone = true));
 
                 float hitDelay = Mathf.Clamp(_hitDelay, 0f, _moveTime * 0.95f);
                 if (hitDelay > 0f)
@@ -54,6 +52,10 @@ namespace RPG.Combat.Actions
                         didHit = true;
                     }
                 }
+
+                bool moveDone = false;
+
+                _user.StartCoroutine(MoveRoutine(root.Direction, () => moveDone = true));
 
                 yield return new WaitUntil(() => moveDone);
                 root = root.Child;

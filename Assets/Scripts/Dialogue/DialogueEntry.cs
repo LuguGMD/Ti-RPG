@@ -16,6 +16,8 @@ namespace RPG.Dialogue
         [SerializeField] private CinemachineCamera _camera;
         [SerializeField] private CharacterScriptable _characterInfo;
 
+        private bool _hasIncresedAffection = false;
+
         private DialogueGraphRuntime _graphPicked;
         private bool _isTalking = false;
 
@@ -38,10 +40,11 @@ namespace RPG.Dialogue
 
         private void PickDialogue()
         {
-            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount)
+            if (ManagementManager.AffectionIncreasesCount < ManagementManager.MaxAffectionIncreasesCount && !_hasIncresedAffection)
             {
                 int affectionLevel = GameManager.Instance.GetCharacterAffectionLevel(_characterInfo);
                 _graphPicked = _dialogues[(affectionLevel + 1) % _dialogues.Length];
+                _hasIncresedAffection = true;
             }
             else
             {

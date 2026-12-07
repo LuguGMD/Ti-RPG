@@ -81,7 +81,8 @@ namespace RPG.Combat.UI
                         _images[i].rectTransform.DOAnchorPosX(-80, 1f).SetEase(Ease.OutBack);
                     }
 
-                    _images[i].sprite = _charactersToAdd[0].Icon;
+                    if (_charactersToAdd.Count > 0 && i < _images.Count)
+                        _images[i].sprite = _charactersToAdd[0].Icon;
                 }
             }
 

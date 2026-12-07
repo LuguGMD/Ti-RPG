@@ -71,27 +71,34 @@ namespace RPG.Analytics
 
         private void RegisterEnemyDefeated(EnemyController enemy)
         {
-            _turnData.CharacterDefeated += enemy.Info.EntityName + " ";
+            if (_turnData != null)
+                _turnData.CharacterDefeated += enemy.Info.EntityName + " ";
         }
 
         private void RegisterCharacterDefeated(CharacterController character)
         {
-            _turnData.CharacterDefeated += character.Info.EntityName + " ";
+            if(_turnData != null)
+                _turnData.CharacterDefeated += character.Info.EntityName + " ";
         }
 
         private void RegisterApresentadorDamageTaken(float amount)
         {
-            _turnData.ApresentadorDamage += amount;
+            if (_turnData != null)
+                _turnData.ApresentadorDamage += amount;
         }
 
         private void RegisterCharacterDamageTaken(CharacterController character, float amount)
         {
-            _turnData.CharactersDamage += amount;
+            if(_turnData != null)
+            {
+                _turnData.CharactersDamage += amount;
+            }
         }
 
         private void RegisterEnemyDamageTaken(EnemyController enemy, float amount)
         {
-            _turnData.EnemiesDamage += amount;
+            if (_turnData != null)
+                _turnData.EnemiesDamage += amount;
         }
 
         private void OnCombatWon()

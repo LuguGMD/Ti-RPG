@@ -133,9 +133,12 @@ namespace RPG.Combat.VFX
             Texture2D colorPalette;
             if (entity is CharacterController)
             {
-                colorPalette = CombatManager.AttackingEnemy.Info.EntityVfxColorPalette;
-                VFXColorPaletteController vfxColorPaletteController = vfx.GetComponent<VFXColorPaletteController>();
-                vfxColorPaletteController.SetColorPalette(colorPalette);
+                colorPalette = CombatManager.AttackingEnemy?.Info?.EntityVfxColorPalette;
+                if (colorPalette != null)
+                {
+                    VFXColorPaletteController vfxColorPaletteController = vfx.GetComponent<VFXColorPaletteController>();
+                    vfxColorPaletteController.SetColorPalette(colorPalette);
+                }
             }
             else if (entity is EnemyController)
             {

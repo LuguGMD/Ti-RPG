@@ -1,5 +1,6 @@
 using Lugu.Singleton;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using CharacterController = RPG.Combat.CharacterController;
@@ -22,6 +23,7 @@ namespace RPG.Combat.Cameras
         [Header("Focus")]
         [SerializeField] private CombatCameraFocusTarget _playerFocus;
         [SerializeField] private CombatCameraFocusTarget _enemyFocus;
+        [SerializeField] private List<CharacterScriptable> _stageCenterCharacters = new List<CharacterScriptable>();
 
         [Header("Timing")]
         [Tooltip("Todos os tempos sao divididos por CombatManager.CombatSpeed.")]
@@ -232,7 +234,7 @@ namespace RPG.Combat.Cameras
         private void HandleCharacterSelected(CharacterController character)
         {
             _selectedCharacter = character;
-            Focus(RestTarget);
+            Focus(IsStageCenterCharacter(character) ? RestTarget : character.transform);
         }
         private void HandleCharacterDeselected()
         {
@@ -241,7 +243,17 @@ namespace RPG.Combat.Cameras
         }
         private void HandleActionStart()
         {
-            Focus(_selectedCharacter != null ? _selectedCharacter.transform : RestTarget);
+            if (_selectedCharacter == null)
+            {
+                Focus(RestTarget);
+                return;
+            }
+
+            Focus(IsStageCenterCharacter(_selectedCharacter) ? null : _selectedCharacter.transform);
+        }
+        private bool IsStageCenterCharacter(CharacterController character)
+        {
+            return character == null || _stageCenterCharacters.Contains(character.CharacterInfo);
         }
         private void HandleApresentadorSelected()
         {
