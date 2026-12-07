@@ -1853,20 +1853,63 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4771734458948693820, guid: cb490ac537ab70543ae0c4739b4464f3, type: 3}
       propertyPath: m_text
-      value: "<size=120%><b>VERS\xC3O 0.9.0</b></size>\r\n\r\n<b>Core</b>\r\n\u2022
-        Atualiza\xE7\xE3o da versao\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
-        0.8.2</b></size>\r\n\r\n<b>Adi\xE7\xF5es Visuais</b>\r\n\u2022 Material Boss\r\n\u2022
-        Implementa\xE7\xE3o anima\xE7\xE3o inimigo tristeza\r\n\u2022 NPC LOD Importado\r\n\u2022
-        efeito em area inimigo de tristeza intermediario\r\n\u2022 cores para o efeito
-        de cura\r\n\u2022 slashs para ataques basicos Anika e Inimigo intermediario
-        de Tristeza\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022 Spam passar turno\r\n\u2022
-        layer UI renderiza acima de tudo\r\n\u2022 Passagem de turno sele\xE7\xE3o
-        personagem\r\n\u2022 entity scriptable com paleta de vfx\r\n\u2022 ataque
-        basico da Barbara nao ativa efeito em area\r\n\r\n<b>Core</b>\r\n\u2022 Alteracao
-        de versao\r\n\r\n<b>Outras Altera\xE7\xF5es</b>\r\n\u2022 Implementa\xE7\xE3o
-        da m\xFAsica do Boss\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+      value: "<size=120%><b>VERS\xC3O 1.0.0</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022
+        delay de derrota e vit\xF3ria\r\n\u2022 action rota\xE7\xE3o linha presa\r\n\u2022
+        Cheat hit inimigos\r\n\u2022 Boss anima\xE7\xE3o morte\r\n\r\n<b>Adi\xE7\xF5es
+        Visuais</b>\r\n\u2022 tenda de skybox\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022
+        script n\xE3o salvo\r\n\u2022 apenas gigos abrir upgrades\r\n\u2022 Dialogos
+        anika\r\n\r\n<b>Core</b>\r\n\u2022 Balanceamento Upgrades\r\n\u2022 remocao
+        painel jogabilidade\r\n\r\n<b>Outras Altera\xE7\xF5es</b>\r\n\u2022 Level03
+        Balancing\r\n\u2022 Boss FBX with new loop animation\r\n\u2022 New Level
+        03 Balancing\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+        0.9.0</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 Di\xE1logos iniciais\r\n\u2022
+        anima\xE7\xE3o VFX dano\r\n\u2022 Implementa\xE7\xE3o M\xFAsica de Vit\xF3ria\r\n\u2022
+        BossCamera\r\n\u2022 Progress\xE3o de waves baseado na plateia\r\n\u2022
+        anima\xE7\xE3o preview cura\r\n\u2022 Anima\xE7\xE3o Desbloqueio Upgrades\r\n\u2022
+        Sistema de afeto\r\n\u2022 Adiciona materiais diferentes se estiver ganhando,
+        perdendo ou empatando\r\n\u2022 Implementa\xE7\xE3o camera boss\r\n\u2022
+        todas linhas de di\xE1logo (sem imagem)\r\n\u2022 icones com emo\xE7\xF5es
+        nos dialogos\r\n\u2022 Tutorial fase 0 inicio\r\n\u2022 Implementa\xE7\xE3o
+        todos dialogos\r\n\u2022 Tutorial fase 0 finalizado\r\n\u2022 Botao de tutorial\r\n\u2022
+        lines free action\r\n\u2022 shaders da plateia\r\n\u2022 Aplica materiais
+        no prefab\r\n\u2022 Implementa\xE7\xE3o m\xFAsica de Derrota - Ajuste do
+        volume da plateia\r\n\u2022 di\xE1logo tenda upgrades (gigos)\r\n\r\n<b>Adi\xE7\xF5es
+        Visuais</b>\r\n\u2022 nova vers\xE3o do efeito de buff\r\n\u2022 efeito travamento
+        de linha (em progresso)\r\n\u2022 Assets de UI importados\r\n\u2022 Gigos
+        e chao\r\n\u2022 Animacoes Boss\r\n\u2022 Caixa de Di\xE1logo\r\n\u2022 prefab
+        seta de movimento\r\n\u2022 Importa\xE7\xE3o slider\r\n\u2022 Implementa\xE7\xE3o
+        Sliders\r\n\u2022 Animacoes buzina\r\n\u2022 Anima\xE7\xE3o holofote\r\n\u2022
+        Feedback cameras\r\n\u2022 Anima\xE7\xF5es Players\r\n\u2022 Reposicionamento
+        caixa de di\xE1logo\r\n\u2022 vfx ataque Bi Bi\r\n\u2022 Posicionamento de
+        assets de bolas e bal\xF5es e ajustes no cen\xE1rio do gerenciamento\r\n\u2022
+        vfx travamento de linha\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022 Interface
+        desligada gerenciamento\r\n\u2022 Forma de ativar o efeito de cura\r\n\u2022
+        Separar di\xE1logos muito grandes\r\n\u2022 mudan\xE7a de nome do material
+        de highlight\r\n\u2022 Valor de motivacao por level\r\n\u2022 Referencia
+        character no sistema de Afeto\r\n\u2022 Bug de reviver\r\n\u2022 ajustes
+        dialogos\r\n\r\n<b>Core</b>\r\n\u2022 Atualiza\xE7\xE3o da versao\r\n\u2022
+        Atualiza\xE7\xE3o changelog\r\n\u2022 Troca para a nova m\xFAsica de Combate\r\n\r\n<b>Outras
+        Altera\xE7\xF5es</b>\r\n\u2022 Revert \"Merge branch 'amanda'\"\r\n\u2022
+        Update BossEnemyPrefab.prefab\r\n\u2022 Revert \"Feat: Adiciona materiais
+        diferentes se estiver ganhando, perdendo ou empatando\"\r\n\u2022 Reapply
+        \"Feat: Adiciona materiais diferentes se estiver ganhando, perdendo ou empatando\"\r\n\u2022
+        Update: Atualiza prefab de plateia com script de indicador por cor\r\n\u2022
+        Reapply \"Merge branch 'amanda'\"\r\n\u2022 Movementarrow\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+        0.8.2</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 Feixe de luz plateia\r\n\u2022
+        Hover do tile pulsa\r\n\u2022 Implementa\xE7\xE3o do efeito de cura\r\n\r\n<b>Adi\xE7\xF5es
+        Visuais</b>\r\n\u2022 Material Boss\r\n\u2022 Implementa\xE7\xE3o anima\xE7\xE3o
+        inimigo tristeza\r\n\u2022 NPC LOD Importado\r\n\u2022 efeito em area inimigo
+        de tristeza intermediario\r\n\u2022 cores para o efeito de cura\r\n\u2022
+        slashs para ataques basicos Anika e Inimigo intermediario de Tristeza\r\n\u2022
+        Modelos do cenario do gerenciamento atualizados\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022
+        Spam passar turno\r\n\u2022 layer UI renderiza acima de tudo\r\n\u2022 Passagem
+        de turno sele\xE7\xE3o personagem\r\n\u2022 entity scriptable com paleta
+        de vfx\r\n\u2022 ataque basico da Barbara n\xE3o ativa efeito em area\r\n\r\n<b>Core</b>\r\n\u2022
+        Alteracao de versao\r\n\r\n<b>Outras Altera\xE7\xF5es</b>\r\n\u2022 - Feat:
+        Implementa\xE7\xE3o da m\xFAsica do Boss\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
         0.8.1</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 Padroes de ataque inimigos
-        basicos\r\n\u2022 Cura por ataque personagem\r\n\u2022 Reviver Personagens\r\n\u2022
+        basicos\r\n\u2022 Cura por ataque personagem\r\n\u2022 Feixe de luz vertical
+        quando um circense \xE9 selecionado\r\n\u2022 Reviver Personagens\r\n\u2022
         Stats de cura personagens\r\n\u2022 Cria\xE7\xE3o do evento do Boss no FMOD
         (faltando implementa\xE7\xE3o na Unity)\r\n\u2022 Confirma\xE7\xE3o de Escolha
         UI\r\n\u2022 Suporte para spawn de inimigos em outras linhas\r\n\r\n<b>Adi\xE7\xF5es
@@ -1875,11 +1918,11 @@ PrefabInstance:
         Cores separadas para UI e preview personagens\r\n\u2022 Ajuste cor plateia\r\n\u2022
         sombras no shader de granulado\r\n\u2022 efeito de empurrar do apresentador\r\n\u2022
         variacao de cor para efeitos de hit\r\n\u2022 variacao de cor efeitos em
-        area\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+        area\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022 Ajuste no efeito de sele\xE7\xE3o\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
         0.8.0</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 Ajustes zoom upgrades\r\n\u2022
         Sincronizacao anima\xE7\xE3o Folesbela\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022
-        Ataque empurrao boss\r\n\u2022 Tutorial nao salvando\r\n\r\n<b>Outras Altera\xE7\xF5es</b>\r\n\u2022
-        Merge branch 'luiz' into lucca\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+        Ataque empurrao boss\r\n\u2022 Tutorial n\xE3o salvando\r\n\r\n<b>Outras
+        Altera\xE7\xF5es</b>\r\n\u2022 Merge branch 'luiz' into lucca\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
         0.7.5</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 Boss Fight implementada\r\n\u2022
         Botao de continuar escondendo\r\n\u2022 Anima\xE7\xF5es UI Combate\r\n\u2022
         Zoom Upgrades\r\n\u2022 Anima\xE7\xF5es UI Pause\r\n\u2022 Anima\xE7\xF5es
@@ -1939,7 +1982,7 @@ PrefabInstance:
         SFX Buff Holofote (Inimigo e Player)\r\n\r\n<b>Adi\xE7\xF5es Visuais</b>\r\n\u2022
         Tamanho fonte Changelog\r\n\u2022 Interface Sele\xE7\xE3o de Fase\r\n\u2022
         paleta do circo aplicada\r\n\u2022 Implementa\xE7\xE3o paleta personagens\r\n\u2022
-        Cores dos previews\r\n\u2022 Ajustes UI tela Derrota & Vitoria\r\n\u2022
+        Cores dos previews\r\n\u2022 Ajustes UI tela Derrota & Vit\xF3ria\r\n\u2022
         Novo modelo Tiles\r\n\u2022 Troca de materiais\r\n\u2022 Assets finais de
         arm\xE1rio e arara de roupas\r\n\u2022 Substitui\xE7\xE3o dos arquivos de
         arm\xE1rio e arara de roupas\r\n\u2022 Efeito de Dano\r\n\u2022 Ajustes nos
@@ -1950,15 +1993,15 @@ PrefabInstance:
         de CombatSpeed\r\n\u2022 Ajuste no nome da vari\xE1vel TintColor no AlphaBlendParticleShader\r\n\u2022
         Posicionamento tiles\r\n\u2022 Mesh closet\r\n\u2022 Audio Resetando\r\n\u2022
         corre\xE7\xE3o dos valores de escala do granulado para os materiais\r\n\r\n<b>Core</b>\r\n\u2022
-        Prefab Changelog nao aplicado\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
+        Prefab Changelog n\xE3o aplicado\r\n\r\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\r\n\r\n<size=120%><b>VERS\xC3O
         0.6.0</b></size>\r\n\r\n<b>Novidades</b>\r\n\u2022 UI Menu Principal\r\n\u2022
         Upgrade Tile Bloqueio empurro\r\n\u2022 Upgrade Tile Aumento & Reducao de
         Dano\r\n\u2022 Sele\xE7\xE3o de Tiers de Upgrades\r\n\u2022 Botao Apresentar
         UI Personagens\r\n\u2022 Unity Analytics Setup\r\n\u2022 Reescrever Ataques
         Personagens\r\n\u2022 Ataques Boss - Empurrao & Rotacionar\r\n\u2022 Spawn
         de Inimigo com Holofote Sombrio\r\n\u2022 SFX ataque Anika\r\n\u2022 Padronizacao
-        Ataques Don Lipon & Buzina\r\n\u2022 Animacoes Tela vitoria\r\n\u2022 Corre\xE7\xF5es
-        Bugs UI\r\n\r\n<b>Adi\xE7\xF5es Visuais</b>\r\n\u2022 Implementa\xE7\xE3o
+        Ataques Don Lipon & Buzina\r\n\u2022 Animacoes Tela vit\xF3ria\r\n\u2022
+        Corre\xE7\xF5es Bugs UI\r\n\r\n<b>Adi\xE7\xF5es Visuais</b>\r\n\u2022 Implementa\xE7\xE3o
         Icones Upgrades Tile\r\n\u2022 UI motivacao\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022
         UI Apresentador\r\n\u2022 Setas UI Upgrades\r\n\u2022 Inicializacao mapa\r\n\u2022
         Corre\xE7\xF5es de bugs\r\n\r\n<b>Core</b>\r\n\u2022 Atualiza\xE7\xE3o Changelog\r\n\u2022
@@ -1998,7 +2041,7 @@ PrefabInstance:
         Indicador de A\xE7\xE3o do Apresentador ativa e desativa\r\n\u2022 Acoes
         de Hover Apresentador\r\n\u2022 Outline do Personagem permanece ao ser selecionado\r\n\u2022
         Acao sele\xE7\xE3o Apresentador\r\n\u2022 Posicionamento manual upgrades\r\n\u2022
-        Acao rotacao da linha\r\n\u2022 Controle C\xE2mera combate #179\r\n\u2022
+        Acao rota\xE7\xE3o da linha\r\n\u2022 Controle C\xE2mera combate #179\r\n\u2022
         Movimento por clique em ManagementScene\r\n\u2022 Empurrar um inimigo para
         cima do outro causa dano\r\n\u2022 Atualizado Merge Combate\r\n\u2022 Implementa\xE7\xE3o
         M\xFAsica de Menu\r\n\u2022 Merge Parte 1\r\n\u2022 Base do sistema de a\xE7\xF5es
@@ -2024,19 +2067,20 @@ PrefabInstance:
         Anima\xE7\xF5es Corrigidas Anika\r\n\u2022 Anima\xE7\xE3o trapezio soco da
         Anika\r\n\r\n<b>Corre\xE7\xF5es</b>\r\n\u2022 Camera Shake linha presa\r\n\u2022
         Sistema de save trocado\r\n\u2022 Corre\xE7\xE3o de conflito de cena\r\n\u2022
-        Canvas desligados Combate\r\n\u2022 Atualiza\xE7\xE3o prefabs dialogo gerenciamento\r\n\u2022
-        Camera nao trocando primeiro Load\r\n\u2022 Salvamento de personagens por
-        nome\r\n\u2022 final dialogo trigger\r\n\u2022 Desbloqueio de fase\r\n\u2022
-        Inimigos empurrados para ultima linha\r\n\u2022 Posicao Invalida ataque Anika\r\n\u2022
-        Preview Ataque Folesbela\r\n\u2022 Novo Jogo mudando cena\r\n\u2022 BUG Wave
-        verifica se os inimigos acabaram antes de spawnar a ultima wave\r\n\u2022
-        reset de rotacao apresentador\r\n\u2022 movimento personagens inicio para
-        fim do mapa\r\n\u2022 Efeito de Cura vis\xEDvel de diferentes \xE2ngulos\r\n\u2022
-        Game Manager atualizado para novo save\r\n\u2022 referencia orbital follow\r\n\u2022
-        Ajustes nos volumes dos SFXs\r\n\u2022 Action Tile Hover\r\n\u2022 Rota\xE7\xE3o
-        tiles\r\n\u2022 Colisores Tiles\r\n\u2022 Colisores Tiles 2\r\n\u2022 PC_Renderer
-        Layer Mask\r\n\u2022 comando yml nao determinado\r\n\u2022 Nome arquivo yml\r\n\u2022
-        Deletei alguns materiais e texturas temporarias\r\n\u2022 preview no apresentador\r\n\r\n<b>Refatora\xE7\xF5es</b>\r\n\u2022
+        Canvas desligados Combate\r\n\u2022 Atualiza\xE7\xE3o prefabs di\xE1logo
+        gerenciamento\r\n\u2022 Camera n\xE3o trocando primeiro Load\r\n\u2022 Salvamento
+        de personagens por nome\r\n\u2022 final di\xE1logo trigger\r\n\u2022 Desbloqueio
+        de fase\r\n\u2022 Inimigos empurrados para ultima linha\r\n\u2022 Posicao
+        Invalida ataque Anika\r\n\u2022 Preview Ataque Folesbela\r\n\u2022 Novo Jogo
+        mudando cena\r\n\u2022 BUG Wave verifica se os inimigos acabaram antes de
+        spawnar a ultima wave\r\n\u2022 reset de rota\xE7\xE3o apresentador\r\n\u2022
+        movimento personagens inicio para fim do mapa\r\n\u2022 Efeito de Cura vis\xEDvel
+        de diferentes \xE2ngulos\r\n\u2022 Game Manager atualizado para novo save\r\n\u2022
+        referencia orbital follow\r\n\u2022 Ajustes nos volumes dos SFXs\r\n\u2022
+        Action Tile Hover\r\n\u2022 Rota\xE7\xE3o tiles\r\n\u2022 Colisores Tiles\r\n\u2022
+        Colisores Tiles 2\r\n\u2022 PC_Renderer Layer Mask\r\n\u2022 comando yml
+        n\xE3o determinado\r\n\u2022 Nome arquivo yml\r\n\u2022 Deletei alguns materiais
+        e texturas temporarias\r\n\u2022 preview no apresentador\r\n\r\n<b>Refatora\xE7\xF5es</b>\r\n\u2022
         Altera\xE7\xF5es no SaveData\r\n\r\n<b>Core</b>\r\n\u2022 Troca de keys desafios
         e fases\r\n\u2022 Creditos atualizados\r\n\u2022 Troca de VSCode\r\n\r\n<b>Outras
         Altera\xE7\xF5es</b>\r\n\u2022 Adi\xE7\xE3o da Fase 5\r\n\u2022 Adi\xE7\xE3o
@@ -2090,12 +2134,12 @@ PrefabInstance:
         Sistema de Preview de acoes\r\n\u2022 Combat comeco implementa\xE7\xE3o input\r\n\u2022
         BaseCamera + CameraManager\r\n\u2022 CameraSwitch\r\n\u2022 Sele\xE7\xE3o
         Personagens & Camera\r\n\u2022 Integra\xE7\xE3o sistema de Combate e Turnos\r\n\u2022
-        Turno dos inimigos\r\n\u2022 Sistema de Waves\r\n\u2022 Verificacao de Vitoria
+        Turno dos inimigos\r\n\u2022 Sistema de Waves\r\n\u2022 Verificacao de Vit\xF3ria
         e Derrota & Velocidade de Combate\r\n\u2022 Rota\xE7\xE3o do Palco & Acao
         Apresentador\r\n\u2022 Balanceamento e definicao de personagens\r\n\u2022
         Barra de motiva\xE7\xE3o\r\n\u2022 Barra de vida implementada no Combate\r\n\u2022
         Troca de material Preview Inimigo e Personagens\r\n\u2022 Alternancia entre
-        rotacao do Palco\r\n\u2022 Anima\xE7\xE3o Rota\xE7\xE3o\r\n\u2022 Efeito
+        rota\xE7\xE3o do Palco\r\n\u2022 Anima\xE7\xE3o Rota\xE7\xE3o\r\n\u2022 Efeito
         Cura & Acao Barbara & Acao Don Lipon\r\n\u2022 Acao Folesbela\r\n\u2022 Preparacao
         Interface de Combate\r\n\u2022 Preparacao Sistema Di\xE1logo\r\n\u2022 Movimento
         jogador\r\n\u2022 Ativacao de Animacoes de Combate\r\n\u2022 Integra\xE7\xE3o
@@ -2133,7 +2177,7 @@ PrefabInstance:
         de Assets do Cen\xE1rio (UpgradeStand, Cannon, Closet e ClothesRack)\r\n\u2022
         Anima\xE7\xE3o Idle Anika\r\n\u2022 Blocagem da \xE1rea de combate do circo\r\n\u2022
         Materiais temporarios adicionados\r\n\u2022 Aplicacao novos tiles\r\n\u2022
-        Pasta Prefabs Organizadas\r\n\u2022 Cenas de Derrota e Vitoria\r\n\u2022
+        Pasta Prefabs Organizadas\r\n\u2022 Cenas de Derrota e Vit\xF3ria\r\n\u2022
         Apresentador Importado\r\n\u2022 Folesbela Bake importado\r\n\u2022 Assets
         finalizados: Barraca de upgrades e Canh\xE3o\r\n\u2022 Toggle Efeito Distor\xE7\xE3o\r\n\u2022
         Blocagem do gerenciamento\r\n\u2022 Barraca de upgrades e canh\xE3o com UV
@@ -2159,21 +2203,22 @@ PrefabInstance:
         Corre\xE7\xE3o da escala das tiles do palco\r\n\u2022 Cena inicial definida\r\n\u2022
         Unity Editor impedindo build\r\n\u2022 Barra de Vida Interativa\r\n\u2022
         Layer do Cursor Input\r\n\u2022 Organiza\xE7\xE3o de Pastas UI\r\n\u2022
-        Removido Animator do Espectador\r\n\u2022 Assets nao enviados\r\n\u2022 Animacoes
-        Gerenciamento\r\n\u2022 Instancia de Input Global\r\n\u2022 Instancia Input
-        Global 2\r\n\u2022 Cena de testes\r\n\u2022 Erro de navegacao WorldMap\r\n\u2022
+        Removido Animator do Espectador\r\n\u2022 Assets n\xE3o enviados\r\n\u2022
+        Animacoes Gerenciamento\r\n\u2022 Instancia de Input Global\r\n\u2022 Instancia
+        Input Global 2\r\n\u2022 Cena de testes\r\n\u2022 Erro de navegacao WorldMap\r\n\u2022
         CursorInput n\xE3o atravessar UI\r\n\u2022 Anima\xE7\xE3o de Combate Loopando\r\n\u2022
-        ajustes holofote e vfx de spawn\r\n\u2022 Interface nao desligando na acao\r\n\u2022
-        Preview do Tile Out of Bound\r\n\u2022 gameobject sem coalesce nulll\r\n\u2022
-        Desativacao de Painel\r\n\u2022 Efeito do Holofote ativando em movimento\r\n\u2022
-        mudancas nao enviadas\r\n\u2022 Curva de anima\xE7\xE3o leitura dialogo\r\n\u2022
-        Tiles se sobrepondo\r\n\u2022 Posicionamento Artes tela de Features\r\n\u2022
-        Remo\xE7\xE3o Collider Holofote\r\n\u2022 Troca de parametro AudioManager\r\n\u2022
-        Ajuste nas cores do vfx do Holofote\r\n\u2022 Mudancas nao enviadas\r\n\u2022
-        Hover em linhas rotacionadas\r\n\u2022 Configuracao ataque Inimigo Tanque\r\n\u2022
-        Problemas de Build\r\n\u2022 loop da m\xFAsica\r\n\u2022 Holofote\r\n\u2022
-        Soco Direcional\r\n\u2022 Cursor Input Singleton\r\n\u2022 Pause Minigame\r\n\u2022
-        Loop da m\xFAsica (agr de vdd)\r\n\u2022 Scene Minigame\r\n\u2022 Scene Template\r\n\r\n<b>Refatora\xE7\xF5es</b>\r\n\u2022
+        ajustes holofote e vfx de spawn\r\n\u2022 Interface n\xE3o desligando na
+        acao\r\n\u2022 Preview do Tile Out of Bound\r\n\u2022 gameobject sem coalesce
+        nulll\r\n\u2022 Desativacao de Painel\r\n\u2022 Efeito do Holofote ativando
+        em movimento\r\n\u2022 mudancas n\xE3o enviadas\r\n\u2022 Curva de anima\xE7\xE3o
+        leitura di\xE1logo\r\n\u2022 Tiles se sobrepondo\r\n\u2022 Posicionamento
+        Artes tela de Features\r\n\u2022 Remo\xE7\xE3o Collider Holofote\r\n\u2022
+        Troca de parametro AudioManager\r\n\u2022 Ajuste nas cores do vfx do Holofote\r\n\u2022
+        Mudancas n\xE3o enviadas\r\n\u2022 Hover em linhas rotacionadas\r\n\u2022
+        Configuracao ataque Inimigo Tanque\r\n\u2022 Problemas de Build\r\n\u2022
+        loop da m\xFAsica\r\n\u2022 Holofote\r\n\u2022 Soco Direcional\r\n\u2022
+        Cursor Input Singleton\r\n\u2022 Pause Minigame\r\n\u2022 Loop da m\xFAsica
+        (agr de vdd)\r\n\u2022 Scene Minigame\r\n\u2022 Scene Template\r\n\r\n<b>Refatora\xE7\xF5es</b>\r\n\u2022
         sistema base de inputs completo\r\n\u2022 Target de efeitos\r\n\u2022 Organiza\xE7\xE3o
         dos scripts no projeto\r\n\u2022 ActionHandler > Inputhandler\r\n\u2022 Singleton
         sem heran\xE7a & renomes\r\n\u2022 Melhorias e ajustes nos scripts de combate
