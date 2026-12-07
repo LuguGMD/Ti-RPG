@@ -24,7 +24,14 @@ namespace RPG.Combat
         private bool _isInitialized = false;
 
         [SerializeField] private GameObject _visual;
-        private const float SPOTLIGHT_MOVE_DURATION = 0.3f;
+        [SerializeField] private float _closeDuration = 0.2f;
+        [SerializeField] private float _hiddenDuration = 0.3f;
+        [SerializeField] private float _openDuration = 0.25f;
+        [SerializeField] private Ease _closeEase = Ease.InBack;
+        [SerializeField] private Ease _openEase = Ease.OutBack;
+
+        private Vector3 _visualScale;
+        private Coroutine _updateCoroutine;
 
         private bool _isSuperActive = false;
 
@@ -54,6 +61,8 @@ namespace RPG.Combat
             ActionsManager.Instance.OnSpotlightSuperStarted -= HandleSpotlightSuper;
             ActionsManager.Instance.OnTileHovered -= OnTileHovered;
             ActionsManager.Instance.OnPreviewTileSelected -= OnTileSelected;
+
+            if (_visual != null) _visual.transform.DOKill();
         }
 
         private void CheckChangePosition()
@@ -74,29 +83,53 @@ namespace RPG.Combat
 
             _currentPosition += Map.Columns;
             _currentPosition %= Map.Columns;
-            StartCoroutine(UpdateSpotlightPosition());
+            StartUpdateSpotlightPosition();
+        }
+
+        private void StartUpdateSpotlightPosition()
+        {
+            if (_updateCoroutine != null) StopCoroutine(_updateCoroutine);
+            _updateCoroutine = StartCoroutine(UpdateSpotlightPosition());
         }
 
         private IEnumerator UpdateSpotlightPosition()
         {
-            Vector2Int previousSpotlightPosition = _currentSpotlightPosition;
             _currentSpotlightPosition = new Vector2Int(_currentPosition, 1);
-            ChangeVisualPosition(_currentSpotlightPosition);
             ActionsManager.Instance.OnSpotlightPositionChanged?.Invoke(_currentSpotlightPosition);
             ActionsManager.Instance.OnMapChanged?.Invoke();
 
-            _visual.SetActive(false);
+            Transform visualTransform = _visual.transform;
+            visualTransform.DOKill();
 
-            if (_isInitialized == true)
+            if (_isInitialized)
             {
                 AudioManager.Instance.PlayOneShot(_spotlightOffSFX);
             }
-            
-            yield return new WaitForSeconds(SPOTLIGHT_MOVE_DURATION / CombatManager.CombatSpeed);
+
+            if (_visual.activeSelf)
+            {
+                yield return visualTransform
+                    .DOScale(Vector3.zero, _closeDuration / CombatManager.CombatSpeed)
+                    .SetEase(_closeEase)
+                    .WaitForCompletion();
+            }
+
+            _visual.SetActive(false);
+            ChangeVisualPosition(_currentSpotlightPosition);
+
+            yield return new WaitForSeconds(_hiddenDuration / CombatManager.CombatSpeed);
 
             AudioManager.Instance.PlayOneShot(_spotlightOnSFX);
 
+            visualTransform.localScale = Vector3.zero;
             _visual.SetActive(true);
+
+            yield return visualTransform
+                .DOScale(_visualScale, _openDuration / CombatManager.CombatSpeed)
+                .SetEase(_openEase)
+                .WaitForCompletion();
+
+            _updateCoroutine = null;
         }
 
         private void ChangeVisualPosition(Vector2Int spotlightPosition)
@@ -137,8 +170,9 @@ namespace RPG.Combat
             {
                 _currentPosition = UnityEngine.Random.Range(0, CombatConstants.MAP_SECTIONS);
                 _currentPosition *= (Map.Columns / CombatConstants.MAP_SECTIONS);
+                _visualScale = _visual.transform.localScale;
                 _visual.SetActive(false);
-                StartCoroutine(UpdateSpotlightPosition());
+                StartUpdateSpotlightPosition();
                 _isInitialized = true;
             }
             else

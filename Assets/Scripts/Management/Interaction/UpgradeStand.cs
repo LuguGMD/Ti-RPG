@@ -48,7 +48,7 @@ namespace RPG.Management.Interaction
 
         public void StartDialogue()
         {
-            if (!DialogueController.Instance.IsRunning && !_isTalking)
+            if (!DialogueController.Instance.IsRunning)
             {
                 _isTalking = true;
                 DialogueController.Instance.DialogueSetup(_graphPicked.Entry.Dialogue);
@@ -58,26 +58,23 @@ namespace RPG.Management.Interaction
 
         private void OnDialogueEnd()
         {
-            Invoke(nameof(HardCoded), 0.01f);
-        }
-
-        private void HardCoded()
-        {
-            OpenUpgradePanel();
+            if (_isTalking)
+            {
+                Invoke(nameof(OpenUpgradePanel), 0.01f);
+                _isTalking = false;
+            }
         }
 
         private void OpenUpgradePanel()
         {
             _progressionCanvas.gameObject.SetActive(true);
             ActionsManager.Instance.OnUpgradePanelOpen?.Invoke();
-
         }
 
         public void CloseUpgradePanel()
         {
             _progressionCanvas.gameObject.SetActive(false);
             ActionsManager.Instance.OnUpgradePanelClose?.Invoke();
-            _isTalking = false;
         }
     }
 }
