@@ -4852,12 +4852,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.HoldLineVFXController
   smokeParticleSystem: {fileID: 8611891654057562741}
-  chains: {fileID: 0}
   holdLineBarriers:
   - {fileID: 3172460969271104241}
   - {fileID: 5746168630645961108}
   - {fileID: 4652482546003102794}
   - {fileID: 1928920374675891932}
+  powerMinMaxValues: {x: 2.87, y: 20}
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  brigthnessMaxValue: 30
+  blinkDuration: 0.2
 --- !u!1 &6071195401898223223
 GameObject:
   m_ObjectHideFlags: 0
