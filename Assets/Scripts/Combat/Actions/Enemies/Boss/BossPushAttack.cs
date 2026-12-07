@@ -33,7 +33,7 @@ namespace RPG.Combat.Actions
 
         public override IEnumerator Execute(PreviewTileInfo selectedPreviewTile)
         {
-            yield return new WaitForSeconds(1.4f / CombatManager.CombatSpeed);
+            yield return new WaitForSeconds(2.9f / CombatManager.CombatSpeed);
             _effects[0].Execute(_user);
             yield return new WaitForSeconds(1.2f / CombatManager.CombatSpeed);
 

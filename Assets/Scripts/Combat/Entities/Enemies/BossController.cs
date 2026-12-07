@@ -208,7 +208,7 @@ namespace RPG.Combat
         {
             yield return StartCoroutine(CombatCameraDirector.PlayBossIntro());
             TakeDamage(1);
-            yield return new WaitForSeconds(1f / CombatManager.CombatSpeed);
+            yield return new WaitForSeconds(2f);
             StartCoroutine(CombatCameraDirector.ReturnToPlayerView());
         }
 
