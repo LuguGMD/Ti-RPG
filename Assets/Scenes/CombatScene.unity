@@ -1839,7 +1839,7 @@ PrefabInstance:
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: _selectedLevel
       value: 
-      objectReference: {fileID: 11400000, guid: a36f85563ef9abd4dbc9d0965a8103de, type: 2}
+      objectReference: {fileID: 11400000, guid: b45db701fc957124ebea2c9ff3c24524, type: 2}
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: _currentParty.Array.size
       value: 3
@@ -1847,15 +1847,47 @@ PrefabInstance:
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: '_currentParty.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 1e543e771f1dcc242a52dba744570440, type: 2}
+      objectReference: {fileID: 11400000, guid: 99de96255f8ebcc4ba100d2e0ec53840, type: 2}
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: '_currentParty.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 389c289dd57504043b4814689a29bf6d, type: 2}
+      objectReference: {fileID: 11400000, guid: 99de96255f8ebcc4ba100d2e0ec53840, type: 2}
     - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
       propertyPath: '_currentParty.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: c557b0a8f59d6f94090d1b6fd49443c8, type: 2}
+      objectReference: {fileID: 11400000, guid: 99de96255f8ebcc4ba100d2e0ec53840, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
+    - target: {fileID: 6353857453689576970, guid: 48e63c7cd934ec74ca3ff7573f4af5da, type: 3}
+      propertyPath: '_currentParty.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5ffce755d859269439f95831192bd7b1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6172,6 +6204,7 @@ MonoBehaviour:
   _playerAxisController: {fileID: 607876366}
   _playerFocus: {fileID: 1708873431}
   _enemyFocus: {fileID: 2080133469}
+  _stageCenterCharacters: []
   _baseBlendTime: 0.5
   _enemyFocusSettleTime: 0.4
   _returnSettleTime: 0.15
