@@ -4053,6 +4053,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3889641957307143854, guid: 066444f1549de7e4f9de442137ff5fd6, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4494625739346122126, guid: 066444f1549de7e4f9de442137ff5fd6, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -5623,11 +5627,12 @@ MonoBehaviour:
   _playerAxisController: {fileID: 607876366}
   _playerFocus: {fileID: 1708873431}
   _enemyFocus: {fileID: 2080133469}
-  _focusApresentadorOnSelect: 1
+  _stageCenterCharacters: []
   _baseBlendTime: 0.5
   _enemyFocusSettleTime: 0.4
   _returnSettleTime: 0.15
   _bossIntroTime: 1.5
+  _defeatFocusTime: 1
 --- !u!1001 &1568753879
 PrefabInstance:
   m_ObjectHideFlags: 0
