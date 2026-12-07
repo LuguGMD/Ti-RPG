@@ -32,6 +32,11 @@ namespace RPG.Tutorial
             StartCoroutine(TutorialCoroutine());
         }
 
+        private void OnDisable()
+        {
+            ResetValues();
+        }
+
         private IEnumerator TutorialCoroutine()
         {
             _apresentadorCollider.enabled = false;
@@ -52,7 +57,8 @@ namespace RPG.Tutorial
                 CombatManager.Instance.PlaceCharacter(spawnPosition);
                 yield return new WaitUntil(() => _wasCharacterCreated);
 
-                yield return TutorialDialogue(_characterTutorialDialogue[i]);
+                if(i == 0)
+                    yield return TutorialDialogue(_characterTutorialDialogue[i]);
 
                 ActionsManager.Instance.OnActionEnd += OnCharacterActed;
                 yield return new WaitUntil(() => _hasCharacterActed);

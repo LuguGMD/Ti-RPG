@@ -35,7 +35,7 @@ namespace RPG.Combat.Actions
         {
             yield return new WaitForSeconds(1.4f / CombatManager.CombatSpeed);
             _effects[0].Execute(_user);
-            yield return new WaitForSeconds(0.5f / CombatManager.CombatSpeed);
+            yield return new WaitForSeconds(1.2f / CombatManager.CombatSpeed);
 
             _lastTurnUsed = CombatManager.TurnCount;
         }

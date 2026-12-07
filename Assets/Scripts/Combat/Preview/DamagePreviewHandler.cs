@@ -5,6 +5,7 @@ using RPG.Combat.Grid;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace RPG.Combat.Preview
 {
@@ -12,8 +13,8 @@ namespace RPG.Combat.Preview
     {
         private ActionPreviewTile _parentTile;
         private ActionPreviewTile _actionTile;
-        private Coroutine _pulseAnimation;
-        private Coroutine _swayAnimation;
+        private Coroutine _animation;
+        private UnityAction _animationReset;
         [SerializeField] private SpriteRenderer _effectSprite;
         [SerializeField] private SpriteRenderer _effectOutlineSprite;
         [Header("Heal Sprites")]
@@ -46,6 +47,9 @@ namespace RPG.Combat.Preview
             _parentTile = parentTile;
             _actionTile = actionTile;
 
+            if (_animationReset != null)
+            { _animationReset(); }
+
             CheckHits(out bool hasHeal, out bool hasDamage, out bool hitsHeal, out bool hitsDamage);
 
             bool canShowHeal = _healSprite != null && _healOutlineSprite != null;
@@ -67,15 +71,12 @@ namespace RPG.Combat.Preview
         protected void OnEnable()
         {
             CheckHits(out bool hasHeal, out bool hasDamage, out bool hitsHeal, out bool hitsDamage);
-            if (hasHeal && hitsHeal)
-            { _swayAnimation = StartCoroutine(Sway(_healEffectSprite.transform)); }
-            if (hasDamage && hitsDamage)
-            { _pulseAnimation = StartCoroutine(Pulse(_effectSprite.transform)); }
+            if (hitsHeal || hitsDamage)
+            { _animation = StartCoroutine(Pulse(_effectSprite.transform)); }
         }
         protected void OnDisable()
         {
-            _pulseAnimation = null;
-            _swayAnimation = null;
+            _animation = null;
         }
 
         private void ShowSingle(Sprite fill, Sprite outline, bool isHitting)
@@ -89,7 +90,7 @@ namespace RPG.Combat.Preview
 
         private void ShowBoth(bool hitsHeal, bool hitsDamage)
         {
-            CreateHealObject();
+            if (_healObject == null) CreateHealObject();
 
             _effectSprite.sprite = _damageSprite;
             _effectOutlineSprite.sprite = _damageOutlineSprite;
@@ -148,6 +149,12 @@ namespace RPG.Combat.Preview
 
             foreach (Effect effect in _parentTile.Info.Effects)
             {
+                if (effect.DoNeedSpotlight)
+                {
+                    bool isOnSpotlight = MapManager.Instance.IsPositionOnSpotlight(CombatManager.SelectedCharacter.Position);
+                    if (!isOnSpotlight) continue;
+                }
+
                 bool isHeal = IsHealEffect(effect);
                 if (isHeal) hasHeal = true;
                 else hasDamage = true;
@@ -177,30 +184,15 @@ namespace RPG.Combat.Preview
             float duration = 0.5f;
             WaitForSeconds wait = new(duration);
             Vector3 scale = transform.localScale;
+            _animationReset = () => transform.localScale = scale;
             do
             {
                 transform.DOScale(scale * 1.2f, duration);
                 yield return wait;
                 transform.DOScale(scale, duration);
                 yield return wait;
-            } while (_pulseAnimation != null);
-            transform.localScale = scale;
-        }
-
-        private IEnumerator Sway(Transform transform)
-        {
-            float duration = 1f;
-            WaitForSeconds wait = new(duration);
-            Quaternion rotation = transform.localRotation;
-            Quaternion offset = Quaternion.AngleAxis(15, Vector3.up);
-            do
-            {
-                transform.DOLocalRotateQuaternion(offset * rotation, duration);
-                yield return wait;
-                transform.DOLocalRotateQuaternion(Quaternion.Inverse(offset) * rotation, duration);
-                yield return wait;
-            } while (_swayAnimation != null);
-            transform.localRotation = rotation;
+            } while (_animation != null);
+            _animationReset();
         }
     }
 }
