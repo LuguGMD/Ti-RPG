@@ -597,6 +597,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8349560705745716580, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+      propertyPath: _damagePreviewSlider
+      value: 
+      objectReference: {fileID: 2378294632898690098}
     - target: {fileID: 8735492607120786739, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -636,6 +640,17 @@ PrefabInstance:
       insertIndex: 1
       addedObject: {fileID: 6773130850548163179}
   m_SourcePrefab: {fileID: 100100000, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+--- !u!114 &2378294632898690098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 652385433482094437, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}
+  m_PrefabInstance: {fileID: 2885922556247939927}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!4 &3991800407254893781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2263448127493250946, guid: 5cfb3cb0d7fe3944b821f3acac15b803, type: 3}

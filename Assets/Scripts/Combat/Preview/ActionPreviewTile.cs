@@ -1,4 +1,6 @@
+
 using RPG.Combat.Actions;
+using RPG.Combat;
 using RPG.Combat.Grid;
 using RPG.Extensions;
 using RPG.Input;
@@ -17,6 +19,8 @@ namespace RPG.Combat.Preview
         private bool _effectPreviewEnabled = false;
         private bool _neverHideEffects = false;
 
+        private StageEntityController _user;
+
         private Color _color;
         private Color _colorHDR;
         private Color _secondaryColor;
@@ -25,6 +29,7 @@ namespace RPG.Combat.Preview
 
         public PreviewTileInfo Info { get { return _info; } }
         public List<DamagePreviewHandler> DamagePreviews { get { return _damagePreviews; } }
+        public StageEntityController User => _user;
 
         public Color Color { get { return _color; } }
         public Color ColorHDR { get { return _colorHDR; } }
@@ -47,11 +52,17 @@ namespace RPG.Combat.Preview
 
             HideEffects();
             _parent = null;
+            _user = null;
         }
 
         public void SetInfo(PreviewTileInfo info)
         {
             _info = info;
+        }
+
+        public void SetUser(StageEntityController user)
+        {
+            _user = user;
         }
 
         public void SetParent(ActionPreviewTile parent)
@@ -123,7 +134,6 @@ namespace RPG.Combat.Preview
                 if (preview.gameObject.activeSelf)
                     PreviewTilesPool.Pool.Release(preview);
             }
-            
 
             _effectPreviewTiles.Clear();
 

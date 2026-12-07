@@ -1,4 +1,5 @@
 using RPG.Combat.Actions.Effects;
+using RPG.Combat.Grid;
 using RPG.Combat.Preview;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,6 +37,12 @@ namespace RPG.Combat.Actions
             do
             {
                 _user.TileObject.SetDirection(root.Direction);
+
+                Vector2Int targetTile = _user.Position + selectedPreviewTile.RelativePosition;
+                Vector3 targetPos = MapManager.Instance.GetWorldPosition(targetTile);
+                targetPos.y = _user.transform.position.y;
+
+                _user.transform.LookAt(targetPos);
 
                 if (_windUpTime > 0f)
                     yield return new WaitForSeconds(_windUpTime / CombatManager.CombatSpeed);

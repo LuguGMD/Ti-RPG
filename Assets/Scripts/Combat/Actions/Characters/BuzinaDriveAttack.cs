@@ -1,3 +1,4 @@
+
 using RPG.Combat.Actions.Effects;
 using RPG.Combat.Grid;
 using RPG.Combat.Preview;
@@ -45,12 +46,16 @@ namespace RPG.Combat.Actions
             {
                 AudioManager.Instance.PlayOneShot(_motorSound);
                 yield return _user.Movement.Move(new Movement(root.Direction, true), 1);
-                
+
                 if (root == selectedPreviewTile) break;
+
                 root = root.Child;
             } while (root != null);
 
-            int movedDistance = Mathf.Abs(startPos.x - _user.Position.x);
+            int movedDistance =
+                Mathf.Abs(startPos.x - _user.Position.x) +
+                Mathf.Abs(startPos.y - _user.Position.y);
+
             float force = shakeCameraForce + (shakeCameraForceMovement * movedDistance);
 
             CombatManager.Instance.CameraShake(Mathf.Min(force, shakeCameraForceMax));
@@ -66,12 +71,25 @@ namespace RPG.Combat.Actions
                 }
             }
 
-            _effects[0].Commands.RemoveAt(_effects[0].Commands.Count-1);
+            _effects[0].Commands.RemoveAt(_effects[0].Commands.Count - 1);
+            _effects[1].Commands.RemoveAt(_effects[1].Commands.Count - 1);
 
             if (didHit)
             {
                 CombatManager.Instance.HealCharge(_user, (_user.Info as CharacterScriptable).HealAmount);
             }
+        }
+
+        private Effect CreatePreviewEffect(int movementDistance)
+        {
+            Effect previewEffect = Effect.Clone(_effects[0]);
+            previewEffect.Area[0] = Vector2Int.zero;
+
+            float predictedDamage = _baseDamage + (_movementDamage * movementDistance);
+
+            previewEffect.Commands.Add(new DamageEffect(predictedDamage));
+
+            return previewEffect;
         }
 
         public override List<PreviewTileInfo> Preview()
@@ -83,45 +101,57 @@ namespace RPG.Combat.Actions
 
             List<PreviewTileInfo> firstSteps = new List<PreviewTileInfo>();
 
-            Effect previewEffect = Effect.Clone(_effects[0]);
-            previewEffect.Area[0] = Vector2Int.zero;
-
             up = new PreviewTileInfo(Vector2Int.up, Grid.DirectionEnum.Up, false, false);
-            up.Effects.Add(previewEffect);
+            up.Effects.Add(CreatePreviewEffect(0));
+
             PreviewTileInfo child = up.CreateChild(Vector2Int.up, Grid.DirectionEnum.Up, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(1));
+
             child = child.CreateChild(Vector2Int.up, Grid.DirectionEnum.Up, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(2));
+
             child = child.CreateChild(Vector2Int.up, Grid.DirectionEnum.Up, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(3));
+
 
             down = new PreviewTileInfo(Vector2Int.down, Grid.DirectionEnum.Down, false, false);
-            down.Effects.Add(previewEffect);
+            down.Effects.Add(CreatePreviewEffect(0));
+
             child = down.CreateChild(Vector2Int.down, Grid.DirectionEnum.Down, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(1));
+
             child = child.CreateChild(Vector2Int.down, Grid.DirectionEnum.Down, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(2));
+
             child = child.CreateChild(Vector2Int.down, Grid.DirectionEnum.Down, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(3));
+
 
             right = new PreviewTileInfo(Vector2Int.right, Grid.DirectionEnum.Right, false, false);
-            right.Effects.Add(previewEffect);
+            right.Effects.Add(CreatePreviewEffect(0));
+
             child = right.CreateChild(Vector2Int.right, Grid.DirectionEnum.Right, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(1));
+
             child = child.CreateChild(Vector2Int.right, Grid.DirectionEnum.Right, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(2));
+
             child = child.CreateChild(Vector2Int.right, Grid.DirectionEnum.Right, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(3));
 
 
             left = new PreviewTileInfo(Vector2Int.left, Grid.DirectionEnum.Left, false, false);
-            left.Effects.Add(previewEffect);
+            left.Effects.Add(CreatePreviewEffect(0));
+
             child = left.CreateChild(Vector2Int.left, Grid.DirectionEnum.Left, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(1));
+
             child = child.CreateChild(Vector2Int.left, Grid.DirectionEnum.Left, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(2));
+
             child = child.CreateChild(Vector2Int.left, Grid.DirectionEnum.Left, false, false);
-            child.Effects.Add(previewEffect);
+            child.Effects.Add(CreatePreviewEffect(3));
+
 
             firstSteps.Add(up);
             firstSteps.Add(down);
