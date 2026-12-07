@@ -6,38 +6,41 @@ namespace RPG.Combat.Preview
     [RequireComponent(typeof(LineRenderer))]
     public class MovementArrowRenderer : MonoBehaviour
     {
-        // ArrowLineRenderer.shadergraph computes Alpha via Step(0.1, OutputColor.b),
-        // so keeping the blue channel slightly above 0.1 prevents yellow/green/orange outlines from clipping.
-        private const float MinShaderVisibleBlue = 0.11f;
-        private static readonly int BodyColorShaderId = Shader.PropertyToID("_BodyColor");
-
         [SerializeField] private LineRenderer _lineRenderer;
 
-        private readonly List<Vector3> _pointBuffer = new List<Vector3>(64);
-        private Vector3[] _positionsArray = new Vector3[64];
-        private MaterialPropertyBlock _propertyBlock;
+        private List<Vector3> _pointBuffer = new List<Vector3>();
+        private Vector3[] _positions = new Vector3[64];
+        private Material _material;
         private Gradient _gradient;
-        private readonly GradientColorKey[] _colorKeys = new GradientColorKey[2];
-        private readonly GradientAlphaKey[] _alphaKeys = new GradientAlphaKey[2];
+        private GradientColorKey[] _colorKeys = new GradientColorKey[2];
+        private GradientAlphaKey[] _alphaKeys = new GradientAlphaKey[2];
 
-        public LineRenderer LineRenderer => _lineRenderer;
+        #region Properties
+
+        public LineRenderer LineRenderer { get { return _lineRenderer; } }
+
+        #endregion
 
         private void Awake()
         {
-            EnsureInitialized();
+            Init();
         }
 
-        private void EnsureInitialized()
+        private void OnDestroy()
+        {
+            if (_material != null)
+            {
+                Destroy(_material);
+            }
+        }
+
+        private void Init()
         {
             if (_lineRenderer == null)
-            {
                 _lineRenderer = GetComponent<LineRenderer>();
-            }
 
-            if (_propertyBlock == null)
-            {
-                _propertyBlock = new MaterialPropertyBlock();
-            }
+            if (_material == null && _lineRenderer != null && _lineRenderer.sharedMaterial != null)
+                _material = _lineRenderer.material;
 
             if (_gradient == null)
             {
@@ -47,20 +50,7 @@ namespace RPG.Combat.Preview
             }
         }
 
-        public void PrepareForWorldSpace()
-        {
-            EnsureInitialized();
-            transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-            transform.localScale = Vector3.one;
-            _lineRenderer.useWorldSpace = true;
-            _lineRenderer.textureMode = LineTextureMode.Tile;
-        }
-
-        public void RenderChain(
-            MovementArrowChain chain,
-            int minSamplesPerSegment = 20,
-            int maxSamplesPerSegment = 56,
-            float samplesPerMeter = 7f)
+        public void RenderChain(MovementArrowChain chain, int minSamples = 24, int maxSamples = 96, float samplesPerMeter = 8f)
         {
             if (chain == null || chain.Segments.Count == 0)
             {
@@ -68,21 +58,21 @@ namespace RPG.Combat.Preview
                 return;
             }
 
-            PrepareForWorldSpace();
+            Init();
+            transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            transform.localScale = Vector3.one;
+            _lineRenderer.useWorldSpace = true;
+            _lineRenderer.textureMode = LineTextureMode.Tile;
+
             _pointBuffer.Clear();
 
-            // ArrowLineRenderer places UV.x = 0 (the arrowhead tip) at index 0 and the tail at the last index.
-            // Sample from the final destination backward to the character/entity origin.
             for (int segIndex = chain.Segments.Count - 1; segIndex >= 0; segIndex--)
             {
                 ParabolaSegment segment = chain.Segments[segIndex];
-                float arcLength = segment.EstimateArcLength();
-                int steps = Mathf.Clamp(
-                    Mathf.CeilToInt(arcLength * samplesPerMeter),
-                    minSamplesPerSegment,
-                    maxSamplesPerSegment
-                );
+                if (segment.GroundPoints.Count < 2) continue;
 
+                float arcLength = segment.EstimateArcLength();
+                int steps = Mathf.Clamp(Mathf.CeilToInt(arcLength * samplesPerMeter), minSamples, maxSamples);
                 int startStep = segIndex == chain.Segments.Count - 1 ? steps : steps - 1;
 
                 for (int step = startStep; step >= 0; step--)
@@ -99,46 +89,45 @@ namespace RPG.Combat.Preview
                 return;
             }
 
-            if (_positionsArray.Length < pointCount)
+            if (_positions.Length < pointCount)
             {
-                _positionsArray = new Vector3[Mathf.NextPowerOfTwo(pointCount)];
+                _positions = new Vector3[Mathf.NextPowerOfTwo(pointCount)];
             }
 
             for (int i = 0; i < pointCount; i++)
             {
-                _positionsArray[i] = _pointBuffer[i];
+                _positions[i] = _pointBuffer[i];
             }
 
-            ApplyVisualStyle(chain);
+            SetColors(chain);
 
             _lineRenderer.positionCount = pointCount;
-            _lineRenderer.SetPositions(_positionsArray);
+            _lineRenderer.SetPositions(_positions);
             _lineRenderer.enabled = true;
 
             if (!gameObject.activeSelf)
-            {
                 gameObject.SetActive(true);
-            }
         }
 
         public void Hide()
         {
             if (_lineRenderer != null)
-            {
                 _lineRenderer.enabled = false;
-            }
 
             if (gameObject.activeSelf)
-            {
                 gameObject.SetActive(false);
-            }
         }
 
-        private void ApplyVisualStyle(MovementArrowChain chain)
+        private void SetColors(MovementArrowChain chain)
         {
-            Color headColor = EnsureShaderVisibleColor(chain.HeadOutlineColor);
-            Color tailColor = EnsureShaderVisibleColor(chain.TailOutlineColor);
-            Color bodyColor = EnsureShaderVisibleColor(chain.BodyColor);
+            Color headColor = chain.HeadOutlineColor;
+            headColor.a = 1f;
+
+            Color tailColor = chain.TailOutlineColor;
+            tailColor.a = 1f;
+
+            Color bodyColor = chain.BodyColor;
+            bodyColor.a = 1f;
 
             _colorKeys[0] = new GradientColorKey(headColor, 0f);
             _colorKeys[1] = new GradientColorKey(tailColor, 1f);
@@ -147,19 +136,10 @@ namespace RPG.Combat.Preview
             _lineRenderer.colorGradient = _gradient;
             _lineRenderer.widthMultiplier = chain.WidthMultiplier;
 
-            _lineRenderer.GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetColor(BodyColorShaderId, bodyColor);
-            _lineRenderer.SetPropertyBlock(_propertyBlock);
-        }
-
-        private static Color EnsureShaderVisibleColor(Color color)
-        {
-            if (color.b < MinShaderVisibleBlue)
+            if (_material != null)
             {
-                color.b = MinShaderVisibleBlue;
+                _material.SetColor("_BodyColor", bodyColor);
             }
-            color.a = 1f;
-            return color;
         }
     }
 }
