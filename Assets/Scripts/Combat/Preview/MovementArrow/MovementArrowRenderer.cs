@@ -6,16 +6,13 @@ namespace RPG.Combat.Preview
     [RequireComponent(typeof(LineRenderer))]
     public class MovementArrowRenderer : MonoBehaviour
     {
-        // ArrowLineRenderer.shadergraph computes Alpha via Step(0.1, OutputColor.b),
-        // so keeping the blue channel slightly above 0.1 prevents yellow/green/orange outlines from clipping.
-        private const float MinShaderVisibleBlue = 0.11f;
         private static readonly int BodyColorShaderId = Shader.PropertyToID("_BodyColor");
 
         [SerializeField] private LineRenderer _lineRenderer;
 
-        private readonly List<Vector3> _pointBuffer = new List<Vector3>(64);
-        private Vector3[] _positionsArray = new Vector3[64];
-        private MaterialPropertyBlock _propertyBlock;
+        private readonly List<Vector3> _pointBuffer = new List<Vector3>(96);
+        private Vector3[] _positionsArray = new Vector3[96];
+        private Material _instanceMaterial;
         private Gradient _gradient;
         private readonly GradientColorKey[] _colorKeys = new GradientColorKey[2];
         private readonly GradientAlphaKey[] _alphaKeys = new GradientAlphaKey[2];
@@ -27,6 +24,15 @@ namespace RPG.Combat.Preview
             EnsureInitialized();
         }
 
+        private void OnDestroy()
+        {
+            if (_instanceMaterial != null)
+            {
+                Destroy(_instanceMaterial);
+                _instanceMaterial = null;
+            }
+        }
+
         private void EnsureInitialized()
         {
             if (_lineRenderer == null)
@@ -34,9 +40,9 @@ namespace RPG.Combat.Preview
                 _lineRenderer = GetComponent<LineRenderer>();
             }
 
-            if (_propertyBlock == null)
+            if (_instanceMaterial == null && _lineRenderer != null && _lineRenderer.sharedMaterial != null)
             {
-                _propertyBlock = new MaterialPropertyBlock();
+                _instanceMaterial = _lineRenderer.material;
             }
 
             if (_gradient == null)
@@ -58,9 +64,9 @@ namespace RPG.Combat.Preview
 
         public void RenderChain(
             MovementArrowChain chain,
-            int minSamplesPerSegment = 20,
-            int maxSamplesPerSegment = 56,
-            float samplesPerMeter = 7f)
+            int minSamplesPerSegment = 24,
+            int maxSamplesPerSegment = 96,
+            float samplesPerMeter = 8f)
         {
             if (chain == null || chain.Segments.Count == 0)
             {
@@ -76,6 +82,11 @@ namespace RPG.Combat.Preview
             for (int segIndex = chain.Segments.Count - 1; segIndex >= 0; segIndex--)
             {
                 ParabolaSegment segment = chain.Segments[segIndex];
+                if (segment.GroundPoints.Count < 2)
+                {
+                    continue;
+                }
+
                 float arcLength = segment.EstimateArcLength();
                 int steps = Mathf.Clamp(
                     Mathf.CeilToInt(arcLength * samplesPerMeter),
@@ -136,9 +147,14 @@ namespace RPG.Combat.Preview
 
         private void ApplyVisualStyle(MovementArrowChain chain)
         {
-            Color headColor = EnsureShaderVisibleColor(chain.HeadOutlineColor);
-            Color tailColor = EnsureShaderVisibleColor(chain.TailOutlineColor);
-            Color bodyColor = EnsureShaderVisibleColor(chain.BodyColor);
+            Color headColor = chain.HeadOutlineColor;
+            headColor.a = 1f;
+
+            Color tailColor = chain.TailOutlineColor;
+            tailColor.a = 1f;
+
+            Color bodyColor = chain.BodyColor;
+            bodyColor.a = 1f;
 
             _colorKeys[0] = new GradientColorKey(headColor, 0f);
             _colorKeys[1] = new GradientColorKey(tailColor, 1f);
@@ -147,19 +163,10 @@ namespace RPG.Combat.Preview
             _lineRenderer.colorGradient = _gradient;
             _lineRenderer.widthMultiplier = chain.WidthMultiplier;
 
-            _lineRenderer.GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetColor(BodyColorShaderId, bodyColor);
-            _lineRenderer.SetPropertyBlock(_propertyBlock);
-        }
-
-        private static Color EnsureShaderVisibleColor(Color color)
-        {
-            if (color.b < MinShaderVisibleBlue)
+            if (_instanceMaterial != null)
             {
-                color.b = MinShaderVisibleBlue;
+                _instanceMaterial.SetColor(BodyColorShaderId, bodyColor);
             }
-            color.a = 1f;
-            return color;
         }
     }
 }

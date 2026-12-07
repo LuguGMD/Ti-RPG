@@ -16,11 +16,13 @@ namespace RPG.Combat.Preview
         [Tooltip("Height offset above the stage tile surface.")]
         public float GroundOffset = 0.25f;
         [Tooltip("Base height of each parabola hop.")]
-        public float BaseArcHeight = 0.95f;
-        [Tooltip("Extra parabola height per meter of horizontal distance (e.g. long jumps).")]
+        public float BaseArcHeight = 0.9f;
+        [Tooltip("Extra parabola height per meter of distance on direct jumps (e.g. Anika).")]
         public float ArcHeightPerMeter = 0.18f;
         [Tooltip("Maximum parabola height for cross-stage jumps.")]
         public float MaxArcHeight = 4.2f;
+        [Tooltip("Maximum parabola height when curving along multiple stage tiles (e.g. Bi bi).")]
+        public float CurvedPathMaxArcHeight = 1.35f;
         [Tooltip("Base parabola height for secondary push arrows.")]
         public float PushArcHeight = 0.8f;
         [Tooltip("Minimum total arc length (> 1.0m ArrowHeadLength) so the arrow head never clips.")]
@@ -32,32 +34,38 @@ namespace RPG.Combat.Preview
         public float PushStartOffset = 0.22f;
 
         [Header("Sampling")]
-        public int MinSamplesPerSegment = 20;
-        public int MaxSamplesPerSegment = 56;
-        public float SamplesPerMeter = 7f;
+        public int MinSamplesPerSegment = 24;
+        public int MaxSamplesPerSegment = 96;
+        public float SamplesPerMeter = 8f;
 
-        [Header("Primary Arrow (Character Path)")]
+        [Header("Primary Arrow (Character Colors)")]
         public float PrimaryWidth = 0.85f;
-        public Color PrimaryBodyColor = new Color(0.96f, 0.96f, 0.96f, 1f);
-        [Range(0f, 0.6f)]
-        public float PrimaryTailDarken = 0.25f;
+        [Tooltip("How much white is mixed into the character's color for the arrow body fill (0 = pure character color).")]
+        [Range(0f, 0.5f)]
+        public float PrimaryBodyWhiten = 0.1f;
+        [Tooltip("How much the character's color is darkened for the arrow head outline.")]
+        [Range(0f, 0.8f)]
+        public float PrimaryHeadOutlineDarken = 0.42f;
+        [Tooltip("How much the character's color is darkened for the arrow tail outline.")]
+        [Range(0f, 0.85f)]
+        public float PrimaryTailOutlineDarken = 0.58f;
 
         [Header("Secondary Arrow (Push Interaction)")]
         public float SecondaryWidth = 0.7f;
-        public Color PushHeadOutlineColor = new Color(1f, 0.2f, 0.3f, 1f);
-        public Color PushTailOutlineColor = new Color(0.62f, 0.08f, 0.2f, 1f);
-        public Color PushBodyColor = new Color(1f, 0.84f, 0.86f, 1f);
+        public Color PushBodyColor = new Color(1f, 0.26f, 0.34f, 1f);
+        public Color PushHeadOutlineColor = new Color(0.55f, 0.04f, 0.12f, 1f);
+        public Color PushTailOutlineColor = new Color(0.35f, 0.02f, 0.08f, 1f);
 
         [Header("Secondary Arrow (Blocked / Collision Push)")]
-        public Color BlockedPushHeadOutlineColor = new Color(1f, 0.52f, 0.15f, 1f);
-        public Color BlockedPushTailOutlineColor = new Color(0.65f, 0.25f, 0.12f, 1f);
-        public Color BlockedPushBodyColor = new Color(1f, 0.92f, 0.82f, 1f);
+        public Color BlockedPushBodyColor = new Color(0.35f, 0.62f, 1f, 1f);
+        public Color BlockedPushHeadOutlineColor = new Color(0.12f, 0.26f, 0.62f, 1f);
+        public Color BlockedPushTailOutlineColor = new Color(0.07f, 0.16f, 0.42f, 1f);
     }
 
     public class MovementArrowSimulator
     {
         private readonly List<PreviewTileInfo> _stepChain = new List<PreviewTileInfo>(8);
-        private readonly List<Vector3> _primaryWaypoints = new List<Vector3>(8);
+        private readonly List<Vector3> _currentSegmentPoints = new List<Vector3>(8);
         private readonly HashSet<Vector2Int> _vacatedTiles = new HashSet<Vector2Int>();
         private readonly HashSet<Vector2Int> _newlyOccupiedTiles = new HashSet<Vector2Int>();
         private readonly List<Vector2Int> _checkedEffectTiles = new List<Vector2Int>(16);
@@ -85,19 +93,19 @@ namespace RPG.Combat.Preview
 
             _vacatedTiles.Clear();
             _newlyOccupiedTiles.Clear();
-            _primaryWaypoints.Clear();
+            _currentSegmentPoints.Clear();
+
+            MovementArrowChain primaryChain = CreateStyledPrimaryChain(character, settings, chainFactory);
 
             Vector2Int charStartPos = character.Position;
             Vector2Int simCharPos = charStartPos;
 
             Vector3 startWorldPos = GetTileWorldPosition(charStartPos, settings.GroundOffset);
-            _primaryWaypoints.Add(startWorldPos);
+            _currentSegmentPoints.Add(startWorldPos);
 
             bool executesEffectsBeforeMove = ExecutesEffectsBeforeMovement(action);
             bool executesEffectsOnlyAtEnd = action is BuzinaDriveAttack;
             bool stoppedBeforeTile = false;
-            bool endedBlockedOnStartTile = false;
-            Vector2Int blockedTargetTile = charStartPos;
 
             int stepCount = _stepChain.Count;
 
@@ -120,27 +128,33 @@ namespace RPG.Combat.Preview
                     );
                 }
 
+                Vector2Int prevPos = simCharPos;
                 Vector2Int candidatePos = (simCharPos + node.RelativePosition).ClampMap();
                 bool canEnterCandidate = CanCharacterEnterStep(character, action, node, candidatePos, isLastStep);
 
                 if (canEnterCandidate)
                 {
+                    AppendIntermediateRingPointsIfNeeded(action, prevPos, node.RelativePosition, settings.GroundOffset);
+
                     simCharPos = candidatePos;
+                    Vector3 stepWorldPos = GetTileWorldPosition(simCharPos, settings.GroundOffset);
+                    _currentSegmentPoints.Add(stepWorldPos);
 
                     bool hasIntermediateBounce = !isLastStep && (selectedTileInfo.DoShowParent || node.AlwaysShowEffect);
                     if (hasIntermediateBounce)
                     {
-                        _primaryWaypoints.Add(GetTileWorldPosition(simCharPos, settings.GroundOffset));
+                        FlushCurrentPrimarySegment(primaryChain, settings, isFinalSegment: false);
+                        _currentSegmentPoints.Clear();
+                        _currentSegmentPoints.Add(stepWorldPos);
                     }
                 }
                 else
                 {
                     stoppedBeforeTile = true;
-                    if (simCharPos == charStartPos)
-                    {
-                        endedBlockedOnStartTile = true;
-                        blockedTargetTile = candidatePos;
-                    }
+                    Vector3 lastReachedWorld = _currentSegmentPoints[_currentSegmentPoints.Count - 1];
+                    Vector3 blockedTileWorld = GetTileWorldPosition(candidatePos, settings.GroundOffset);
+                    Vector3 impactPoint = Vector3.Lerp(lastReachedWorld, blockedTileWorld, settings.BlockedImpactFraction);
+                    _currentSegmentPoints.Add(impactPoint);
                     break;
                 }
 
@@ -159,7 +173,6 @@ namespace RPG.Combat.Preview
                 }
             }
 
-            // If Buzina stopped early because the final hovered tile had an enemy, still simulate effects from her stopping tile.
             if (!executesEffectsBeforeMove && executesEffectsOnlyAtEnd && stoppedBeforeTile)
             {
                 DirectionEnum lastDir = ResolveStepDirection(_stepChain[_stepChain.Count - 1]);
@@ -174,27 +187,94 @@ namespace RPG.Combat.Preview
                 );
             }
 
-            if (endedBlockedOnStartTile)
+            if (_currentSegmentPoints.Count >= 2)
             {
-                Vector3 targetWorldPos = GetTileWorldPosition(blockedTargetTile, settings.GroundOffset);
-                Vector3 impactPoint = Vector3.Lerp(startWorldPos, targetWorldPos, settings.BlockedImpactFraction);
-                _primaryWaypoints.Add(impactPoint);
-            }
-            else if (simCharPos != charStartPos)
-            {
-                Vector3 finalWorldPos = GetTileWorldPosition(simCharPos, settings.GroundOffset);
-                if (_primaryWaypoints.Count == 1 || Vector3.SqrMagnitude(_primaryWaypoints[_primaryWaypoints.Count - 1] - finalWorldPos) > 0.001f)
-                {
-                    _primaryWaypoints.Add(finalWorldPos);
-                }
+                FlushCurrentPrimarySegment(primaryChain, settings, isFinalSegment: true);
             }
 
-            if (_primaryWaypoints.Count >= 2)
+            if (primaryChain.Segments.Count > 0)
             {
-                MovementArrowChain primaryChain = BuildPrimaryCharacterChain(character, _primaryWaypoints, settings, chainFactory);
-                // Keep primary chain at index 0 for clear ordering.
                 outputChains.Insert(0, primaryChain);
             }
+        }
+
+        private void AppendIntermediateRingPointsIfNeeded(
+            CombatAction action,
+            Vector2Int fromPos,
+            Vector2Int relativeMove,
+            float groundOffset)
+        {
+            if (action is AnikaJumpAttack)
+            {
+                return;
+            }
+
+            int absDeltaX = Mathf.Abs(relativeMove.x);
+            if (relativeMove.y == 0 && absDeltaX > 1 && absDeltaX < Map.Columns / 2)
+            {
+                int stepSign = relativeMove.x > 0 ? 1 : -1;
+                for (int s = 1; s < absDeltaX; s++)
+                {
+                    Vector2Int midTile = new Vector2Int(fromPos.x + s * stepSign, fromPos.y).ClampMap();
+                    _currentSegmentPoints.Add(GetTileWorldPosition(midTile, groundOffset));
+                }
+            }
+        }
+
+        private void FlushCurrentPrimarySegment(
+            MovementArrowChain primaryChain,
+            MovementArrowStyleSettings settings,
+            bool isFinalSegment)
+        {
+            if (_currentSegmentPoints.Count < 2)
+            {
+                return;
+            }
+
+            ParabolaSegment segment = primaryChain.AddSegment();
+            segment.SetPoints(_currentSegmentPoints, 0f);
+
+            float groundLength = segment.EstimateGroundLength();
+            bool isMultiTileCurve = segment.IsMultiTileCurve;
+
+            float maxAllowedHeight = isMultiTileCurve ? settings.CurvedPathMaxArcHeight : settings.MaxArcHeight;
+            float perMeterScale = isMultiTileCurve ? settings.ArcHeightPerMeter * 0.35f : settings.ArcHeightPerMeter;
+            float minArcLen = isFinalSegment ? settings.MinArcLength : 0.5f;
+
+            segment.ArcHeight = CalculateSegmentArcHeight(
+                segment,
+                groundLength,
+                settings.BaseArcHeight,
+                perMeterScale,
+                maxAllowedHeight,
+                minArcLen
+            );
+        }
+
+        private static MovementArrowChain CreateStyledPrimaryChain(
+            CharacterController character,
+            MovementArrowStyleSettings settings,
+            Func<MovementArrowChain> chainFactory)
+        {
+            MovementArrowChain chain = chainFactory();
+            chain.Clear();
+            chain.IsSecondaryInteraction = false;
+            chain.WidthMultiplier = settings.PrimaryWidth;
+
+            Color fillColor = Color.white;
+            Color baseOutlineColor = Color.white;
+
+            if (character != null && character.Info != null)
+            {
+                fillColor = character.Info.EntitySecondaryColor;
+                baseOutlineColor = character.Info.EntityColor;
+            }
+
+            chain.BodyColor = Color.Lerp(fillColor, Color.white, settings.PrimaryBodyWhiten);
+            chain.HeadOutlineColor = Color.Lerp(baseOutlineColor, Color.black, settings.PrimaryHeadOutlineDarken);
+            chain.TailOutlineColor = Color.Lerp(baseOutlineColor, Color.black, settings.PrimaryTailOutlineDarken);
+
+            return chain;
         }
 
         private void BuildOrderedStepChain(PreviewTileInfo leafOrSelected)
@@ -240,7 +320,6 @@ namespace RPG.Combat.Preview
                 return false;
             }
 
-            // Folesbela jumps over/onto intermediate tiles even if occupied, requiring only the final tile to be empty.
             if (action is FolesbelaAcrobaticsAttack && !isLastStep && !node.NeedsToBeEmpty)
             {
                 return true;
@@ -509,45 +588,6 @@ namespace RPG.Combat.Preview
             return true;
         }
 
-        private static MovementArrowChain BuildPrimaryCharacterChain(
-            CharacterController character,
-            List<Vector3> waypoints,
-            MovementArrowStyleSettings settings,
-            Func<MovementArrowChain> chainFactory)
-        {
-            MovementArrowChain chain = chainFactory();
-            chain.Clear();
-            chain.IsSecondaryInteraction = false;
-            chain.WidthMultiplier = settings.PrimaryWidth;
-
-            Color primaryOutline = character.Info != null ? character.Info.EntitySecondaryColor : Color.white;
-            Color baseColor = character.Info != null ? character.Info.EntityColor : Color.white;
-
-            chain.HeadOutlineColor = primaryOutline;
-            chain.TailOutlineColor = Color.Lerp(baseColor, Color.black, settings.PrimaryTailDarken);
-            chain.BodyColor = settings.PrimaryBodyColor;
-
-            for (int i = 0; i < waypoints.Count - 1; i++)
-            {
-                Vector3 segStart = waypoints[i];
-                Vector3 segEnd = waypoints[i + 1];
-                float minArcLen = i == waypoints.Count - 2 ? settings.MinArcLength : 0.5f;
-
-                float arcHeight = CalculateSegmentArcHeight(
-                    segStart,
-                    segEnd,
-                    settings.BaseArcHeight,
-                    settings.ArcHeightPerMeter,
-                    settings.MaxArcHeight,
-                    minArcLen
-                );
-
-                chain.Segments.Add(new ParabolaSegment(segStart, segEnd, arcHeight));
-            }
-
-            return chain;
-        }
-
         private static MovementArrowChain BuildSecondaryPushChain(
             Vector2Int fromTile,
             Vector2Int toTile,
@@ -577,15 +617,6 @@ namespace RPG.Combat.Preview
                 endWorld = Vector3.Lerp(startWorld, endWorld, settings.BlockedImpactFraction);
             }
 
-            float arcHeight = CalculateSegmentArcHeight(
-                startWorld,
-                endWorld,
-                settings.PushArcHeight,
-                settings.ArcHeightPerMeter * 0.5f,
-                settings.MaxArcHeight,
-                settings.MinArcLength
-            );
-
             MovementArrowChain chain = chainFactory();
             chain.Clear();
             chain.IsSecondaryInteraction = true;
@@ -604,31 +635,39 @@ namespace RPG.Combat.Preview
                 chain.BodyColor = settings.PushBodyColor;
             }
 
-            chain.Segments.Add(new ParabolaSegment(startWorld, endWorld, arcHeight));
+            ParabolaSegment segment = chain.AddSegment();
+            segment.SetTwoPoints(startWorld, endWorld, 0f);
+
+            float groundLength = Vector3.Distance(startWorld, endWorld);
+            segment.ArcHeight = CalculateSegmentArcHeight(
+                segment,
+                groundLength,
+                settings.PushArcHeight,
+                settings.ArcHeightPerMeter * 0.5f,
+                settings.MaxArcHeight,
+                settings.MinArcLength
+            );
+
             return chain;
         }
 
         private static float CalculateSegmentArcHeight(
-            Vector3 start,
-            Vector3 end,
+            ParabolaSegment segment,
+            float groundDistance,
             float baseHeight,
             float heightPerMeter,
             float maxHeight,
             float minArcLength)
         {
-            Vector2 horizontalDelta = new Vector2(end.x - start.x, end.z - start.z);
-            float horizontalDistance = horizontalDelta.magnitude;
-
-            float height = Mathf.Clamp(baseHeight + horizontalDistance * heightPerMeter, 0.35f, maxHeight);
+            float height = Mathf.Clamp(baseHeight + groundDistance * heightPerMeter, 0.35f, maxHeight);
+            segment.ArcHeight = height;
 
             if (minArcLength > 0f)
             {
-                ParabolaSegment testSegment = new ParabolaSegment(start, end, height);
-                float currentLength = testSegment.EstimateArcLength();
+                float currentLength = segment.EstimateArcLength();
                 if (currentLength < minArcLength)
                 {
-                    // Solve 2 * sqrt((d/2)^2 + h^2) >= minArcLength for h
-                    float halfChord = 0.5f * Vector3.Distance(start, end);
+                    float halfChord = 0.5f * groundDistance;
                     float halfTarget = 0.5f * minArcLength;
                     if (halfTarget > halfChord)
                     {
