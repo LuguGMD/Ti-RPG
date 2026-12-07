@@ -124,7 +124,7 @@ namespace RPG.Combat
                 _preparedAction = tiles.Count > 0 ? tiles[0] : null;
             }
 
-            ManipulateEnemiesAction();
+            //ManipulateEnemiesAction();
         }
 
         public void ManipulateEnemiesAction()
@@ -142,8 +142,6 @@ namespace RPG.Combat
                     { targets[action.Target].Add((enemy, action)); }
                 }
             }
-
-            //Debug.Log("Manipulating enemies >:)");
 
             foreach (var target in targets)
             {
