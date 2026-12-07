@@ -363,6 +363,7 @@ namespace RPG.Combat
         #region BossFight
         private IEnumerator BossFightStartCutscene()
         {
+            _isActionInProgress = true;
             Instantiate(_bossPrefab);
             yield return null;
 
@@ -374,6 +375,8 @@ namespace RPG.Combat
             {
                 yield return new WaitForSeconds(1f);
             }
+
+            _isActionInProgress = false;
         }
         #endregion
 
