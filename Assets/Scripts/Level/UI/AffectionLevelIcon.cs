@@ -7,12 +7,7 @@ namespace RPG
     {
         [SerializeField] private Sprite _activeIcon;
         [SerializeField] private Sprite _inactiveIcon;
-        private Image _image;
-
-        private void Awake()
-        {
-            _image = GetComponent<Image>();
-        }
+        [SerializeField] private Image _image;
 
         public void SetActive(bool active)
         {
