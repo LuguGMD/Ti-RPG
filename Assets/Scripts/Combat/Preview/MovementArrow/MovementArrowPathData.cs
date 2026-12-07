@@ -5,10 +5,14 @@ namespace RPG.Combat.Preview
 {
     public class ParabolaSegment
     {
-        public readonly List<Vector3> GroundPoints = new List<Vector3>(6);
+        public List<Vector3> GroundPoints = new List<Vector3>();
         public float ArcHeight;
 
-        public bool IsMultiTileCurve => GroundPoints.Count > 2;
+        #region Properties
+
+        public bool IsMultiTileCurve { get { return GroundPoints.Count > 2; } }
+
+        #endregion
 
         public void SetTwoPoints(Vector3 start, Vector3 end, float arcHeight)
         {
@@ -39,10 +43,7 @@ namespace RPG.Combat.Preview
         public float EstimateGroundLength()
         {
             int count = GroundPoints.Count;
-            if (count < 2)
-            {
-                return 0f;
-            }
+            if (count < 2) return 0f;
 
             float length = 0f;
             for (int i = 1; i < count; i++)
@@ -55,10 +56,7 @@ namespace RPG.Combat.Preview
         public float EstimateArcLength()
         {
             int count = GroundPoints.Count;
-            if (count < 2)
-            {
-                return 0f;
-            }
+            if (count < 2) return 0f;
 
             int subdivisions = Mathf.Max(6, (count - 1) * 6);
             float length = 0f;
@@ -77,26 +75,12 @@ namespace RPG.Combat.Preview
         private Vector3 EvaluateGroundPath(float t)
         {
             int count = GroundPoints.Count;
-            if (count == 0)
-            {
-                return Vector3.zero;
-            }
-
-            if (count == 1)
-            {
-                return GroundPoints[0];
-            }
-
-            if (count == 2)
-            {
-                return Vector3.Lerp(GroundPoints[0], GroundPoints[1], t);
-            }
+            if (count == 0) return Vector3.zero;
+            if (count == 1) return GroundPoints[0];
+            if (count == 2) return Vector3.Lerp(GroundPoints[0], GroundPoints[1], t);
 
             int segmentCount = count - 1;
-            if (t >= 1f)
-            {
-                return GroundPoints[segmentCount];
-            }
+            if (t >= 1f) return GroundPoints[segmentCount];
 
             float scaled = t * segmentCount;
             int idx = Mathf.Min(Mathf.FloorToInt(scaled), segmentCount - 1);
@@ -110,20 +94,15 @@ namespace RPG.Combat.Preview
             float u2 = u * u;
             float u3 = u2 * u;
 
-            return 0.5f * (
-                (2f * p1)
-                + (-p0 + p2) * u
-                + (2f * p0 - 5f * p1 + 4f * p2 - p3) * u2
-                + (-p0 + 3f * p1 - 3f * p2 + p3) * u3
-            );
+            return 0.5f * ((2f * p1) + (-p0 + p2) * u + (2f * p0 - 5f * p1 + 4f * p2 - p3) * u2 + (-p0 + 3f * p1 - 3f * p2 + p3) * u3);
         }
     }
 
     public class MovementArrowChain
     {
-        public readonly List<ParabolaSegment> Segments = new List<ParabolaSegment>(4);
-        private readonly List<ParabolaSegment> _segmentPool = new List<ParabolaSegment>(4);
-        private int _poolCursor = 0;
+        public List<ParabolaSegment> Segments = new List<ParabolaSegment>();
+        private List<ParabolaSegment> _segmentPool = new List<ParabolaSegment>();
+        private int _poolIndex = 0;
 
         public Color HeadOutlineColor = Color.white;
         public Color TailOutlineColor = Color.white;
@@ -134,16 +113,16 @@ namespace RPG.Combat.Preview
         public void Clear()
         {
             Segments.Clear();
-            _poolCursor = 0;
+            _poolIndex = 0;
             IsSecondaryInteraction = false;
         }
 
         public ParabolaSegment AddSegment()
         {
             ParabolaSegment segment;
-            if (_poolCursor < _segmentPool.Count)
+            if (_poolIndex < _segmentPool.Count)
             {
-                segment = _segmentPool[_poolCursor++];
+                segment = _segmentPool[_poolIndex++];
                 segment.GroundPoints.Clear();
                 segment.ArcHeight = 0f;
             }
@@ -151,7 +130,7 @@ namespace RPG.Combat.Preview
             {
                 segment = new ParabolaSegment();
                 _segmentPool.Add(segment);
-                _poolCursor++;
+                _poolIndex++;
             }
 
             Segments.Add(segment);
