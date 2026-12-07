@@ -1,8 +1,10 @@
 using RPG.Audio;
 using RPG.Combat.Actions;
+using RPG.Combat.Cameras;
 using RPG.Combat.Grid;
 using RPG.Combat.Preview;
 using RPG.Combat.Wave;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -200,8 +202,36 @@ namespace RPG.Combat
             if (_defeatsCount >= _defeatsPerHit)
             {
                 _defeatsCount = 0;
-                TakeDamage(1);
+                StartCoroutine(DamageCoroutine());
             }
+        }
+
+        private IEnumerator DamageCoroutine()
+        {
+            yield return StartCoroutine(CombatCameraDirector.PlayBossIntro());
+            TakeDamage(1);
+            yield return new WaitForSeconds(1f / CombatManager.CombatSpeed);
+            StartCoroutine(CombatCameraDirector.ReturnToPlayerView());
+        }
+
+        protected override void Defeated()
+        {
+            _preview.HidePreview();
+
+            ActionsManager.Instance.OnEnemyDefeated?.Invoke(this);
+            CombatManager.Instance.RemoveEnemy(this);
+            _tileObject.CurrentTile.SetTileObject(null);
+            //TO DO esperar fim animação de morte
+            StartCoroutine(DefeatedCoroutine());
+        }
+
+        private IEnumerator DefeatedCoroutine()
+        {
+            SetAnimationBool("Died", true);
+            StartCoroutine(CombatCameraDirector.PlayBossIntro());
+            SpotlightHandler.Instance.gameObject.SetActive(false);
+            yield return new WaitForSeconds(5f);
+            Destroy(gameObject);
         }
     }
 }
