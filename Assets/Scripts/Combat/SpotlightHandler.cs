@@ -67,6 +67,8 @@ namespace RPG.Combat
 
         private void CheckChangePosition()
         {
+            ChangeVisualPosition(_currentSpotlightPosition);
+
             if (CombatManager.TurnCount >= _lastChangeTurn + CombatConstants.SPOTLIGHT_CHANGE_TURNS)
             {
                 float chance = UnityEngine.Random.Range(0f, 1f);
