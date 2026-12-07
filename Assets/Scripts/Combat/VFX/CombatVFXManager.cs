@@ -45,7 +45,7 @@ namespace RPG.Combat.VFX
             ActionsManager.Instance.OnCharacterSelected += LockCharacterOutline;
             ActionsManager.Instance.OnCharacterSelected += PlayCharacterSelectionEffect;
             ActionsManager.Instance.OnCharacterDeselected += UnLockCharacterOutline;
-            
+
             ActionsManager.Instance.OnApresentadorHoverEnter += ActivateApresentadorOutline;
             ActionsManager.Instance.OnApresentadorHoverExit += DeactivateApresentadorOutline;
             ActionsManager.Instance.OnApresentadorActionCompleted += DeactivateIndicatorApresentador;
@@ -87,7 +87,7 @@ namespace RPG.Combat.VFX
             ActionsManager.Instance.OnCharacterSelected -= LockCharacterOutline;
             ActionsManager.Instance.OnCharacterSelected -= PlayCharacterSelectionEffect;
             ActionsManager.Instance.OnCharacterDeselected -= UnLockCharacterOutline;
-            
+
             ActionsManager.Instance.OnApresentadorHoverEnter -= ActivateApresentadorOutline;
             ActionsManager.Instance.OnApresentadorHoverExit -= DeactivateApresentadorOutline;
             ActionsManager.Instance.OnApresentadorActionCompleted -= DeactivateIndicatorApresentador;
@@ -123,7 +123,7 @@ namespace RPG.Combat.VFX
         {
             Instantiate(healVFXPrefab, CombatManager.Apresentador.transform.position, Quaternion.identity);
         }
-#endregion
+        #endregion
 
         #region Hit VFX
         void PlayHitVFX(StageEntityController entity, float amount)
@@ -139,15 +139,18 @@ namespace RPG.Combat.VFX
             }
             else if (entity is EnemyController)
             {
-                colorPalette = CombatManager.SelectedCharacter.Info.EntityVfxColorPalette;
-                VFXColorPaletteController vfxColorPaletteController = vfx.GetComponent<VFXColorPaletteController>();
-                vfxColorPaletteController.SetColorPalette(colorPalette);
+                colorPalette = CombatManager.SelectedCharacter?.Info?.EntityVfxColorPalette;
+                if (colorPalette != null)
+                {
+                    VFXColorPaletteController vfxColorPaletteController = vfx.GetComponent<VFXColorPaletteController>();
+                    vfxColorPaletteController.SetColorPalette(colorPalette);
+                }
             }
         }
         #endregion
 
         #region Available Action Indicator
-        
+
         // Circenses
         void ActivateCharacterOutline(CharacterController entity)
         {
@@ -168,7 +171,7 @@ namespace RPG.Combat.VFX
 
         void UnLockCharacterOutline()
         {
-            if(selectedCharacter == null) return;
+            if (selectedCharacter == null) return;
             AvailableActionVFXController vfxController = selectedCharacter.GetComponent<AvailableActionVFXController>();
             vfxController?.UnlockOutline();
             DeactivateCharacterOutline(selectedCharacter);
@@ -222,7 +225,7 @@ namespace RPG.Combat.VFX
         void AddSpotlightSuperPreview()
         {
             spotlightPreviousPosition = Instantiate(spotlightPreviousPositionPrefab, MapManager.Instance.GetWorldPosition(MapManager.SpotlightPosition), Quaternion.identity);
-            spotlightPreviousPosition.transform.LookAt(new Vector3(0,spotlightPreviousPosition.transform.position.y,0));
+            spotlightPreviousPosition.transform.LookAt(new Vector3(0, spotlightPreviousPosition.transform.position.y, 0));
         }
 
         void RemoveSpotlightSuperPreview()
