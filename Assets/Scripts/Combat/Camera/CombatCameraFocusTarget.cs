@@ -19,8 +19,10 @@ namespace RPG.Combat.Cameras
         private Vector3 _velocity;
         private float _yaw;
         private float _yawVelocity;
+        private bool _faceStageCenter;
 
         public Transform Target { get { return _target; } }
+        public StageEntityController Entity { get { return _entity; } }
 
         private Transform ActiveTarget
         {
@@ -48,6 +50,10 @@ namespace RPG.Combat.Cameras
             _entity = entity;
 
             if (snap) Snap();
+        }
+        public void FaceStageCenter()
+        {
+            _faceStageCenter = true;
         }
         private void Snap()
         {
@@ -92,6 +98,19 @@ namespace RPG.Combat.Cameras
         }
         private float DesiredYaw(Transform target)
         {
+            if (_faceStageCenter && target != null && _fallbackTarget != null)
+            {
+                Vector3 awayFromCenter = target.position - _fallbackTarget.position;
+                awayFromCenter.y = 0f;
+
+                if (awayFromCenter.sqrMagnitude > 0.0001f)
+                {
+                    return Quaternion.LookRotation(awayFromCenter, Vector3.up).eulerAngles.y;
+                }
+
+                return _yaw;
+            }
+
             Vector3 entityDirection = EntityWorldDirection();
 
             if (entityDirection != Vector3.zero)

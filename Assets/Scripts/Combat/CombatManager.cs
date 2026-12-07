@@ -59,6 +59,7 @@ namespace RPG.Combat
         private List<EnemyController> _remainingEnemies = new List<EnemyController>();
         private List<CharacterController> _remainingCharacters = new List<CharacterController>();
         private List<CharacterController> _defeatedCharacters = new List<CharacterController>();
+        private HashSet<CharacterController> _revivedThisTurn = new HashSet<CharacterController>();
         private ApresentadorController _apresentador;
 
         private bool _isActionInProgress = false;
@@ -415,6 +416,7 @@ namespace RPG.Combat
             _isActionInProgress = true;
             HideAllEnemiesPreviews();
 
+            CombatCameraDirector.FocusStageCenter();
             yield return Apresentador.EquippedSuper.Execute(previewTileInfo);
 
             ShowAllEnemiesPreviews();
@@ -460,6 +462,7 @@ namespace RPG.Combat
 
             _apresentador.ResetAction();
             _usedCharacters.Clear();
+            _revivedThisTurn.Clear();
             _canSelectCharacter = true;
         }
 
@@ -517,6 +520,8 @@ namespace RPG.Combat
             List<CharacterController> defeatedCharactersCopy = new List<CharacterController>(_defeatedCharacters);
             foreach (CharacterController character in defeatedCharactersCopy)
             {
+                if (_revivedThisTurn.Contains(character)) continue;
+
                 if (_apresentador.CurrentMotivation >= CombatConstants.MAX_MOTIVATION_APRESENTADOR - character.CurrentMotivation)
                 {
                     RevivePlayer(character);
@@ -532,6 +537,7 @@ namespace RPG.Combat
             {
                 _remainingCharacters.Add(character);
                 _defeatedCharacters.Remove(character);
+                _revivedThisTurn.Add(character);
                 ActionsManager.Instance.OnCharacterRevived?.Invoke(character);
 
                 if(!_characterPlacementUIPreview.gameObject.activeSelf)
