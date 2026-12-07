@@ -119,7 +119,7 @@ namespace RPG.Level
 
         public void UnlockNextLevel()
         {
-            if (maxUnlockedLevel < levels.Count - 1)
+            if (maxUnlockedLevel < levels.Count)
             {
                 maxUnlockedLevel = currentLevel+1;
             }
