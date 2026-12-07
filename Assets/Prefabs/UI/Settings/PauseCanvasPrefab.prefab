@@ -5448,7 +5448,7 @@ MonoBehaviour:
   m_text: "                                         Cheats\nF1 - Recuperar 10 de
     vida e motiva\xE7\xE3o de todos aliados\nF2 - Perder 10 de vida e motiva\xE7\xE3o
     de  todos aliados\nF3 - Desbloquear todas as fases (Na navega\xE7\xE3o de fases)\nF4
-    - Ganhar 1 Moeda                                                                       "
+    - Ganhar 1 Moeda\nF5 - Ganhar a Fase\nF6 - Causar dano em todos inimigos                                                                       "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8865b8e6abe247240ba70586f6604cb5, type: 2}
   m_sharedMaterial: {fileID: -8947200110883534818, guid: 8865b8e6abe247240ba70586f6604cb5, type: 2}
@@ -9607,7 +9607,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2070194569464645172, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_fontSize
-      value: 35.1
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 2070194569464645172, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 2070194569464645172, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_enableAutoSizing
@@ -9639,11 +9643,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 312.5749
+      value: 251.6765
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 61.7758
+      value: 49.7401
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9675,11 +9679,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 338.81
+      value: 338.80997
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -378
+      value: -418.1379
       objectReference: {fileID: 0}
     - target: {fileID: 5608628521762986343, guid: 82427beb431f55f40bb22350e29bf223, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

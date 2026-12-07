@@ -59,6 +59,21 @@ namespace RPG
                 if(CombatManager.Instance != null)
                     StartCoroutine(CombatManager.Instance.WinCombat());
             }
+
+            if (UnityEngine.Input.GetKeyDown(KeyCode.F6))
+            {
+                if (CombatManager.Instance != null)
+                {
+                    Debug.Log(CombatManager.RemainingEnemies.Count);
+                    EnemyController[] enemies = new EnemyController[CombatManager.RemainingEnemies.Count];
+                    CombatManager.RemainingEnemies.CopyTo(enemies);
+                    for(int i = 0; i < enemies.Length; i++)
+                    {
+                        if(enemies[i] != null && !(enemies[i] is BossController))
+                            enemies[i].TakeDamage(2);
+                    }
+                }
+            }
         }
     }
 }

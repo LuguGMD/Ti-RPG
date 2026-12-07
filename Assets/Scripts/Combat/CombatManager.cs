@@ -553,8 +553,10 @@ namespace RPG.Combat
             if (!GameManager.CompletedLevels.Contains(GameManager.SelectedLevel.LevelKey))
                 GameManager.Instance.AddCoins(GameManager.SelectedLevel.CoinsReward);
 
-            yield return new WaitForSeconds(2f);
-                GameManager.ChangeScene(ScenesEnum.Win);
+            float waitTime = GameObject.FindAnyObjectByType<BossController>() == null ? 2f : 5f;
+
+            yield return new WaitForSeconds(waitTime);
+            GameManager.ChangeScene(ScenesEnum.Win);
         }
 
         #endregion
