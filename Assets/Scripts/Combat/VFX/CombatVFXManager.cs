@@ -11,11 +11,12 @@ namespace RPG.Combat.VFX
         [SerializeField] GameObject hitVFXPrefab;
         [SerializeField] GameObject spotlightPreviousPositionPrefab;
         [SerializeField] GameObject[] pushSuperVFXPrefabs;
-        [SerializeField] GameObject holdLineVFXPrefab;
+        [SerializeField] HoldLineVFXController holdLineVFXPrefab;
 
         CharacterController selectedCharacter;
         GameObject spotlightPreviousPosition;
         AvailableActionVFXController apresentadorAvailableActionVFX;
+        HoldLineVFXController holdLineVFXController;
 
         void Start()
         {
@@ -60,6 +61,7 @@ namespace RPG.Combat.VFX
 
             // Hold Line VFX
             ActionsManager.Instance.OnMapLineStuck += PlayHoldLineVFX;
+            ActionsManager.Instance.OnMapLinesFree += StopHoldLineVFX;
         }
 
         void OnDisable()
@@ -101,6 +103,7 @@ namespace RPG.Combat.VFX
 
             // Hold Line VFX
             ActionsManager.Instance.OnMapLineStuck -= PlayHoldLineVFX;
+            ActionsManager.Instance.OnMapLinesFree -= StopHoldLineVFX;
         }
 
         #region Spawn VFX
@@ -245,11 +248,18 @@ namespace RPG.Combat.VFX
         }
         #endregion
 
-        void PlayHoldLineVFX(int line)
+        void PlayHoldLineVFX(int lineIndex)
         {
-            Debug.Log(line);
-            EnemyController enemy = CombatManager.AttackingEnemy;
-            Instantiate(holdLineVFXPrefab, enemy.transform.position, enemy.transform.rotation);
+            holdLineVFXController = Instantiate<HoldLineVFXController>(holdLineVFXPrefab);
+            holdLineVFXController.Play(CombatManager.AttackingEnemy.transform, lineIndex);
+        }
+
+        void StopHoldLineVFX()
+        {
+            if (holdLineVFXController != null)
+            {
+                holdLineVFXController.Stop();
+            }
         }
     }
 }

@@ -11,6 +11,7 @@ namespace RPG.Combat.Actions
     public class EnemyNothingAction : CombatAction
     {
         public bool IsHolding = false;
+        public float cameraDurationExtension = 0;
 
         public override void Init(StageEntityController user)
         {
@@ -25,6 +26,7 @@ namespace RPG.Combat.Actions
                 ActionsManager.Instance.OnMapLineStuck?.Invoke(_user.Position.y);
                 _user.SetAnimationBool("IsHolding", true);
                 IsHolding = true;
+                yield return new WaitForSeconds(cameraDurationExtension);
             }
         }
 

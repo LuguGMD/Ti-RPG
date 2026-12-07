@@ -10823,6 +10823,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Cameras.CombatCameraDirector
   _playerCamera: {fileID: 1298428988}
   _enemyCamera: {fileID: 706730469}
+  _bossCamera: {fileID: 0}
   _playerAxisController: {fileID: 1298428981}
   _playerFocus: {fileID: 262304497}
   _enemyFocus: {fileID: 1332969562}
@@ -10830,6 +10831,7 @@ MonoBehaviour:
   _baseBlendTime: 0.5
   _enemyFocusSettleTime: 0.4
   _returnSettleTime: 0.15
+  _bossIntroTime: 1.5
 --- !u!1001 &883467863
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11220,6 +11222,95 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2001041952292384386, guid: c336678a92fd6d742ab203d08ac26d2e, type: 3}
   m_PrefabInstance: {fileID: 961823710}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1005275580
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 530618938945315313, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 530618938945315313, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 530618938945315313, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1928920374675891932, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966619431809544445, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: fadeInDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172460969271104241, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3176030870679853726, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_Name
+      value: HoldLineVFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652482546003102794, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106767768171127707, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5746168630645961108, guid: 253560775afde55449212a6cacbf22f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 253560775afde55449212a6cacbf22f7, type: 3}
 --- !u!1 &1017583380
 GameObject:
   m_ObjectHideFlags: 0
@@ -72777,6 +72868,7 @@ MonoBehaviour:
       - {x: 0, y: 0}
     _lastTileNeedsToBeEmpty: 1
     IsHolding: 0
+    cameraDurationExtension: 0
 --- !u!4 &3923083470311211572
 Transform:
   m_ObjectHideFlags: 0
@@ -73956,6 +74048,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _jumpAttack:
     _actionName: Piruleta
     _actionDescription: Pula para o outro lado do palco, empurrando todos para longe
@@ -104289,6 +104384,7 @@ MonoBehaviour:
       - {x: 0, y: 0}
     _lastTileNeedsToBeEmpty: 1
     IsHolding: 0
+    cameraDurationExtension: 0
 --- !u!4 &5848099401243098734
 Transform:
   m_ObjectHideFlags: 0
@@ -107531,6 +107627,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _driveAttack:
     _actionName: Bi bi
     _actionDescription: "Avan\xE7a em linha, empurra o inimigo que bate e causa dano
@@ -117459,6 +117558,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _jumpAttack:
     _actionName: Piruleta
     _actionDescription: Pula para o outro lado do palco, empurrando todos para longe
@@ -126061,6 +126163,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _acrobaticsLeftAttack:
     _actionName: "Pra l\xE1"
     _actionDescription: Salta de 2 em 2 casas, acertando quem estiver no caminho
@@ -128869,6 +128974,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _weightAttack:
     _actionName: "Trap\xE9zio Superior"
     _actionDescription: Pula 1 casa e acerta o inimigo com o peso
@@ -128957,6 +129065,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _weightAttack:
     _actionName: "Trap\xE9zio Superior"
     _actionDescription: Pula 1 casa e acerta o inimigo com o peso
@@ -129902,6 +130013,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _songAttack:
     _actionName: 'Vibrato Vigoroso '
     _actionDescription: "Canta, motivando todos os aliados na \xE1rea"
@@ -140030,6 +140144,9 @@ MonoBehaviour:
     _lastTileNeedsToBeEmpty: 0
     _damage: 2
     _pushAmount: 1
+    _windUpTime: 0
+    _moveTime: 0.3
+    _hitDelay: 0
   _driveAttack:
     _actionName: Bi bi
     _actionDescription: "Avan\xE7a em linha, empurra o inimigo que bate e causa dano
@@ -149981,3 +150098,4 @@ SceneRoots:
   - {fileID: 6167691196144388442}
   - {fileID: 3470333195841794505}
   - {fileID: 1374292628735882531}
+  - {fileID: 1005275580}
