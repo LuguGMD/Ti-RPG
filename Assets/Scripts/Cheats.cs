@@ -47,6 +47,10 @@ namespace RPG
                 {
                     levelManager.UnlockAllLevels();
                 }
+                else
+                {
+                    ActionsManager.Instance.OnError?.Invoke();
+                }
             }
 
             if(UnityEngine.Input.GetKeyDown(KeyCode.F4))
@@ -56,8 +60,12 @@ namespace RPG
 
             if(UnityEngine.Input.GetKeyDown(KeyCode.F5))
             {
-                if(CombatManager.Instance != null)
+                if(CombatManager.Instance != null && !CombatManager.IsActionInProgress)
                     StartCoroutine(CombatManager.Instance.WinCombat());
+                else
+                {
+                    ActionsManager.Instance.OnError?.Invoke();
+                }
             }
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.F6))
@@ -72,6 +80,10 @@ namespace RPG
                         if(enemies[i] != null && !(enemies[i] is BossController))
                             enemies[i].TakeDamage(2);
                     }
+                }
+                else
+                {
+                    ActionsManager.Instance.OnError?.Invoke();
                 }
             }
         }

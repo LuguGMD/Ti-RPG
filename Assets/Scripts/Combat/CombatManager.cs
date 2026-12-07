@@ -505,7 +505,7 @@ namespace RPG.Combat
         {
             ActionsManager.Instance.OnCombatLost?.Invoke();
             _hasCombatEnded = true;
-
+            _isActionInProgress = true;
             yield return new WaitForSeconds(2f);
             GameManager.ChangeScene(ScenesEnum.Lose);
         }
@@ -556,6 +556,7 @@ namespace RPG.Combat
 
         public IEnumerator WinCombat()
         {
+            _isActionInProgress = true;
             ActionsManager.Instance.OnCombatWon?.Invoke();
             _hasCombatEnded = true;
 

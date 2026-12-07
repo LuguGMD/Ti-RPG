@@ -84,6 +84,8 @@ namespace RPG.Save
 
             Instance._saveData.AudioManagerData = previousSave.AudioManagerData;
             Instance._saveData.IsFirstTime = false;
+            Instance._saveData.LevelManagerData.maxUnlockedLevel = 0;
+            Instance._saveData.LevelManagerData.currentLevel = 0;
             TutorialManager.Instance.ResetTutorials();
 
             Save();

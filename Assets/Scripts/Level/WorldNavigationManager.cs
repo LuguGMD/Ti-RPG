@@ -89,6 +89,7 @@ namespace RPG.Level
         public void SetMaxUnlockedLevel(int levelIndex)
         {
             maxUnlockedLevel = levelIndex;
+            currentLevel = maxUnlockedLevel;
             if (currentLevel == maxUnlockedLevel && currentLevel < levels.Count - 1 && GameManager.CompletedLevels.Contains(CurrentLevel.LevelData.LevelKey))
             {
                 UnlockNextLevel();
@@ -122,6 +123,7 @@ namespace RPG.Level
             if (maxUnlockedLevel < levels.Count)
             {
                 maxUnlockedLevel = currentLevel+1;
+                currentLevel = maxUnlockedLevel;
             }
         }
 
